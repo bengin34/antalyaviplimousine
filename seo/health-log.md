@@ -26,3 +26,25 @@ Left (top 5):
 3. Search Console access for `agent-ops-ga@qrodesk.iam.gserviceaccount.com`.
 4. Title/description length (FLUFF).
 5. Impressum thin HTML: legal pages, no padding planned.
+
+## 2026-12-02
+Crawl: 1191 URLs (last run 1214; no regression).
+
+| Tier | Finding | Count |
+|---|---|---|
+| FATAL | none (hreflang + timeout findings from 2026-11-25 gone) | 0 |
+| REVENUE | thin server HTML (impressum pages) | 7 |
+| REVENUE | duplicate title/description | 0 (was 6) |
+| REVENUE | orphan | 0 (was 23; `/health/` noindexed + out of sitemap, MEN-1150) |
+| FLUFF | title length | 217 |
+| FLUFF | description length | 125 |
+
+Search Console: skipped, service account still sees no properties. Crawl-only run.
+
+Fixed in this PR: nothing to fix; FATAL/REVENUE clean except legal pages. Log entry only.
+
+Left (top 5):
+1. Search Console access for `agent-ops-ga@qrodesk.iam.gserviceaccount.com` (needed for page-2 / CTR work).
+2. Title length (217, up to 80 chars): per-locale rewrites, no template fixes many at once.
+3. Description length (125).
+4. Impressum thin HTML: legal pages, no padding planned.
