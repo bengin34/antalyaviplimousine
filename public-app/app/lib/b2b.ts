@@ -48,3 +48,15 @@ export const b2bRates: readonly B2bRate[] = publicRouteSlugs
     };
   })
   .sort((a, b) => a.distanceKm - b.distanceKm);
+
+/**
+ * The same rates, with the admin-controlled live Vito fares applied on top —
+ * the figure a guest sees on the booking form. Static catalogue is the fallback.
+ */
+export const b2bRatesWith = (
+  routePrices?: Partial<Record<string, number>>,
+): readonly B2bRate[] =>
+  b2bRates.map((rate) => {
+    const guest = routePrices?.[`${rate.slug}:vito`] ?? rate.guest;
+    return { ...rate, guest, agency: agencyPrice(guest) };
+  });
