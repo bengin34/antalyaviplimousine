@@ -13,7 +13,7 @@ export const ja: TransferLandingCopy = {
   heroHeading: (name) => `アンタルヤ空港 → ${name} 専用送迎`,
   heroCta: "送迎を予約する",
   heroTrust: [
-    "最大7名まで",
+    "最大6名まで",
     "事前支払いは不要",
     "料金はドライバーへ直接お支払い",
     "総額固定、追加料金なし",

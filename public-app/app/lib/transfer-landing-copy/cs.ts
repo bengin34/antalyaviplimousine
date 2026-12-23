@@ -14,7 +14,7 @@ export const cs: TransferLandingCopy = {
   heroHeading: (name) => `Letiště Antalya → ${name}: privátní transfer`,
   heroCta: "Rezervovat transfer",
   heroTrust: [
-    "Až 7 osob",
+    "Až 6 osob",
     "Bez platby předem",
     "Platba přímo řidiči",
     "Pevná celková cena, bez skrytých poplatků",

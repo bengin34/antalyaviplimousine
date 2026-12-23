@@ -499,11 +499,6 @@ export function HomePage({ initialLanguage }: { initialLanguage: string }) {
                 <span />
                 <p>{t("heroEyebrow", "Private chauffeur service · Antalya")}</p>
               </div>
-              <div className="campaign-badge reveal">
-                <span>{t("campaignBadge", "Online special")}</span>
-                <strong>{t("campaignDiscount", "25% off")}</strong>
-                <span>{t("campaignScope", "all transfer prices")}</span>
-              </div>
               <h1 className="reveal">
                 <LineBreakText
                   value={t(
@@ -948,9 +943,6 @@ export function HomePage({ initialLanguage }: { initialLanguage: string }) {
             </p>
           </div>
           <div className="route-slider-toolbar">
-            <span className="route-slider-hint">
-              {t("discountPricesShown", "Online -25% prices shown")}
-            </span>
             <div className="route-slider-controls">
               <button
                 className="route-slider-button route-slider-prev"

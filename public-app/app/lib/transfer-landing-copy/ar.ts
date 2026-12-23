@@ -12,7 +12,7 @@ export const ar: TransferLandingCopy = {
   heroHeading: (name) => `مطار أنطاليا → ${name}: نقل خاص`,
   heroCta: "احجز خدمة النقل",
   heroTrust: [
-    "حتى 7 أشخاص",
+    "حتى 6 أشخاص",
     "بدون دفع مقدم",
     "الدفع مباشرة للسائق",
     "سعر إجمالي ثابت دون رسوم خفية",

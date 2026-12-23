@@ -603,29 +603,6 @@ html[dir="rtl"] a[href^="tel:"] {
   line-height: 1.7;
 }
 
-.campaign-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  margin: 6px 0 22px;
-  padding: 9px 13px;
-  border: 1px solid rgba(224, 198, 141, 0.42);
-  background: rgba(8, 8, 8, 0.34);
-  color: rgba(255, 255, 255, 0.78);
-  font-size: 10px;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  -webkit-backdrop-filter: blur(12px);
-  backdrop-filter: blur(12px);
-}
-
-.campaign-badge strong {
-  color: var(--gold-light);
-  font-size: 12px;
-  letter-spacing: 0.1em;
-}
-
 .fare-finder {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
@@ -2415,14 +2392,6 @@ html[dir="rtl"] a[href^="tel:"] {
   justify-content: flex-end;
   gap: 22px;
   margin-bottom: 18px;
-}
-
-.route-slider-hint {
-  color: var(--muted);
-  font-size: 9px;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
 }
 
 .route-slider-controls {
@@ -4502,18 +4471,9 @@ footer {
     font-size: 11px;
   }
 
-  .campaign-badge,
   .button,
   .text-link {
     font-size: 12px;
-  }
-
-  .campaign-badge {
-    max-width: 100%;
-    flex-wrap: wrap;
-    row-gap: 4px;
-    letter-spacing: 0.08em;
-    line-height: 1.5;
   }
 
   .hero-copy {
@@ -4584,7 +4544,6 @@ footer {
   }
 
   .fleet-carousel-caption,
-  .route-slider-hint,
   .review-card-top > span:last-child,
   .trusted-by > span {
     font-size: 11px;
