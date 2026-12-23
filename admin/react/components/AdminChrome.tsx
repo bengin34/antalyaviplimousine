@@ -4,7 +4,7 @@ import { clearTimelineCache } from '../pages/timeline-logic'
 
 type AdminView = 'timeline' | 'inbox' | 'budget' | 'profit-loss' | 'funnel' | 'driver-comms'
 
-export function Topbar({ navigate, title = '🚗 VIP Yönetim', back, showAdmin = false }: {
+export function Topbar({ navigate, title = 'VIP Yönetim', back, showAdmin = false }: {
   navigate: Navigate
   title?: string
   back?: string
@@ -56,7 +56,7 @@ export function AdminTabs({ active, navigate, inboxCount }: {
   }
 
   const tabs: Array<[AdminView, string]> = [
-    ['timeline', 'Transferler'], ['inbox', '🆕 Yeni'], ['budget', 'Bütçe'], ['profit-loss', 'Kâr/Zarar'], ['funnel', '📊 Data'], ['driver-comms', '📱 Şoför'],
+    ['timeline', 'Transferler'], ['inbox', 'Yeni'], ['budget', 'Bütçe'], ['profit-loss', 'Kâr/Zarar'], ['funnel', 'Huni'], ['driver-comms', 'Şoför'],
   ]
 
   return (

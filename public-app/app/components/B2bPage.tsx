@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { StaticPageHeader } from "./StaticPageHeader";
 import {
   AGENCY_DISCOUNT_EUR,
@@ -8,7 +8,7 @@ import {
   type B2bRate,
   type B2bRateMode,
 } from "../lib/b2b";
-import { fetchLivePriceOverrides } from "../lib/booking";
+import { useLivePrices } from "../lib/live-prices";
 
 const whatsApp = "https://wa.me/905302655790?text=B2B%20partnership%20enquiry";
 const email = "mailto:support@antalyaviptourism.com?subject=B2B%20Partnership%20Enquiry";
@@ -76,16 +76,8 @@ const cancellation: ReadonlyArray<[string, string, "free" | "fee"]> = [
 
 export function B2bPage() {
   const [mode, setMode] = useState<B2bRateMode>("guest");
-  const [rates, setRates] = useState<readonly B2bRate[]>(b2bRates);
-  useEffect(() => {
-    let cancelled = false;
-    void fetchLivePriceOverrides().then((overrides) => {
-      if (!cancelled && overrides.routePrices) setRates(b2bRatesWith(overrides.routePrices));
-    });
-    return () => {
-      cancelled = true;
-    };
-  }, []);
+  const live = useLivePrices();
+  const rates: readonly B2bRate[] = live?.routePrices ? b2bRatesWith(live.routePrices) : b2bRates;
   const caption = tableCaption[mode];
 
   return (

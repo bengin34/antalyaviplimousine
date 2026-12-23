@@ -230,7 +230,7 @@ export default function FunnelPage({ navigate }: { navigate: Navigate }) {
       </div>
     </div>
     <div className="budget-update-status">{status}</div>
-    <main className="scroll-area budget-content">
+    <main className="scroll-area budget-content funnel-content">
       {error ? (
         <div className="empty">
           <div className="empty-icon">📊</div>

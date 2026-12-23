@@ -97,6 +97,10 @@ function dropoffDisplay(booking, isReturn = false) {
   return locationDisplay(loc, addr, isReturn ? hotels.pickupHotel : hotels.dropoffHotel)
 }
 
+/** Günlük kiralamada varış yoktur: araç gün boyu misafirle gezer. */
+const dropoffLabel = (booking, dropoff) =>
+  booking.trip_type === 'daily_chauffeur' ? 'Esnek güzergâh' : locationLabel(dropoff)
+
 function transferBlock(booking, leg = 'outbound') {
   const isReturn = leg === 'return'
   const date = isReturn ? booking.return_date : booking.pickup_date
@@ -108,7 +112,7 @@ function transferBlock(booking, leg = 'outbound') {
   const flightNo = isReturn ? booking.return_flight_number : booking.flight_number
   const route = legLocations(booking, isReturn)
   const pickup = locationLabel(route.pickup)
-  const dropoff = locationLabel(route.dropoff)
+  const dropoff = dropoffLabel(booking, route.dropoff)
 
   const isLandOfLegends = booking.trip_type === 'land_of_legends'
   const price = booking.trip_type === 'round_trip'
@@ -164,7 +168,7 @@ function transferBlock(booking, leg = 'outbound') {
     ? `💳 Ücret sabah gidişte tahsil edilir (toplam €${fmtPrice(price)})`
     : `💳 ${paymentLabel(booking.payment_method)} · €${fmtPrice(price)}`)
   lines.push(`📍 Alış: ${pickupDisplay(booking, isReturn)}`)
-  lines.push(`📍 Varış: ${dropoffDisplay(booking, isReturn)}`)
+  if (booking.trip_type !== 'daily_chauffeur') lines.push(`📍 Varış: ${dropoffDisplay(booking, isReturn)}`)
 
   if (booking.notes && String(booking.notes).trim()) {
     lines.push(`📝 Not: ${String(booking.notes).trim()}`)
@@ -252,7 +256,7 @@ export function buildDriverDailyProgram(cards, date) {
 
     lines.push('')
     lines.push('━━━━━━━━━━━━━━')
-    lines.push(`${num}  ${fmtTime(legStartTime(card))} · ${locationLabel(route.pickup)} → ${locationLabel(route.dropoff)}`)
+    lines.push(`${num}  ${fmtTime(legStartTime(card))} · ${locationLabel(route.pickup)} → ${dropoffLabel(booking, route.dropoff)}`)
     if (isReturn && booking.trip_type === 'land_of_legends') lines.push(LAND_OF_LEGENDS_RETURN_LABEL)
     else if (isReturnJourney(card)) lines.push(RETURN_JOURNEY_LABEL)
     lines.push('━━━━━━━━━━━━━━')

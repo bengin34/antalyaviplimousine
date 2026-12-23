@@ -1,7 +1,11 @@
+import { useMemo } from "react";
 import { localizedRoute, publicRouteSlugs, routeCatalog } from "../../../src/routes.js";
 import type { IndexableLanguage } from "../lib/site";
 import type { TransferPageData } from "../lib/page-data.server";
+import { routeFare } from "../lib/booking";
+import { useLivePrices } from "../lib/live-prices";
 import { BookingForm } from "./BookingForm";
+import { Fare } from "./Fare";
 import { StaticPageHeader } from "./StaticPageHeader";
 import { blogText } from "../lib/blog-paths";
 
@@ -77,33 +81,36 @@ export function TransferPage({
   data: TransferPageData;
 }) {
   const text = copy[language];
+  const vitoFare = routeFare(route.slug, "vito", useLivePrices());
   const prefix = language === "en" ? "" : `/${language}`;
   const homeHref = `${prefix}/`;
   const { heading, guides, landOfLegendsPromo, airportMap } = data;
-  const faq = text.faqItems(route.name, route.prices.vito, route.durationLabel);
+  const faq = text.faqItems(route.name, vitoFare, route.durationLabel);
   // The loader resolves the long-form landing, place-name forms and hotel links
   // included, and leaves it null for a route with no region copy — those pages
   // keep the plain route template rather than showing half-written headings.
   const landing = data.landing;
   const guideText = blogText(language);
+  const selection = useMemo(() => ({ route: route.slug, vehicle: "vito" as const, nonce: 1 }), [route.slug]);
   const landingFaq = landing ? [...faq, ...landing.faq] : faq;
 
   return (
     <>
-      <StaticPageHeader homeHref={homeHref} homeLabel={text.home} secondaryHref="#details" secondaryLabel={text.routes} tertiaryHref="#contact" tertiaryLabel="WhatsApp" ctaHref={`${homeHref}#booking`} ctaLabel={text.book} />
+      <StaticPageHeader homeHref={homeHref} homeLabel={text.home} secondaryHref="#details" secondaryLabel={text.routes} tertiaryHref="#contact" tertiaryLabel="WhatsApp" ctaHref="#booking" ctaLabel={text.book} />
       <main id="main-content" tabIndex={-1}>
         <section className="localized-route">
           <div className="eyebrow light"><span /><p>Antalya VIP Tourism</p></div>
           <h1>{landing ? landing.heroHeading : heading}</h1>
-          <p>{data.description}</p>
+          <p>{data.description.replace(`€${route.prices.vito}`, `€${vitoFare}`)}</p>
           {landing ? (
             <>
-              <a className="button button-gold" href={`${homeHref}#booking`}>{landing.heroCta}</a>
+              <a className="button button-gold" href="#booking">{landing.heroCta}</a>
               <ul className="localized-trust">{landing.heroTrust.map((item) => <li key={item}>{item}</li>)}</ul>
             </>
           ) : <p className="localized-campaign">{text.campaign}</p>}
-          <div className="localized-stats"><div><strong>{route.durationLabel}</strong><span>{text.duration}</span></div><div><strong>{route.distance}</strong><span>{text.distance}</span></div><div><strong>€{route.prices.vito}</strong><span>{text.from}</span></div></div>
+          <div className="localized-stats"><div><strong>{route.durationLabel}</strong><span>{text.duration}</span></div><div><strong>{route.distance}</strong><span>{text.distance}</span></div><div><Fare slug={route.slug} vehicle="vito" /><span>{text.from}</span></div></div>
         </section>
+        <BookingForm selection={selection} scrollOnSelect={false} />
         <section className="localized-content" id="details">
           <div className="localized-grid">
             <div>
@@ -131,10 +138,10 @@ export function TransferPage({
             </div>
             <div className="localized-aside">
               <h2>{text.priceHeading}</h2>
-              <div className="localized-price"><p>{text.vito}</p><strong>€{route.prices.vito}</strong>{landing && <span>{landing.wholeVehicle}</span>}</div>
-              <div className="localized-price"><p>{text.sprinter}</p><strong>€{route.prices.sprinter}</strong>{landing && <span>{landing.wholeVehicle}</span>}</div>
+              <div className="localized-price"><p>{text.vito}</p><Fare slug={route.slug} vehicle="vito" />{landing && <span>{landing.wholeVehicle}</span>}</div>
+              <div className="localized-price"><p>{text.sprinter}</p><Fare slug={route.slug} vehicle="sprinter" />{landing && <span>{landing.wholeVehicle}</span>}</div>
               {landing && <ul className="localized-price-trust">{landing.priceTrust.map((item) => <li key={item}>{item}</li>)}</ul>}
-              <p><a className="button button-gold" href={`${homeHref}#booking`}>{text.book}</a></p>
+              <p><a className="button button-gold" href="#booking">{text.book}</a></p>
             </div>
           </div>
         </section>
@@ -169,7 +176,6 @@ export function TransferPage({
         )}
         <section className="localized-contact" id="contact"><h2>{text.book}</h2><p>{text.contact}</p><a className="button button-gold" href="https://wa.me/905302655790">WhatsApp</a></section>
       </main>
-      <div hidden aria-hidden="true"><BookingForm selection={{ route: route.slug, vehicle: "vito", nonce: 1 }} scrollOnSelect={false} /></div>
       <footer><div className="footer-bottom"><span>© 2026 Antalya VIP Tourism</span><span><a href={text.imprintUrl}>{text.imprint}</a> · <a href={text.privacyUrl}>{text.privacy}</a></span></div></footer>
     </>
   );

@@ -88,15 +88,10 @@
   gap: 8px;
   max-width: 100%;
   margin: 0;
-  padding: 7px 14px 7px 11px;
-  border: 1px solid rgba(212, 175, 55, .3);
-  border-left: 3px solid rgba(212, 175, 55, .6);
-  border-radius: 999px;
-  background: linear-gradient(90deg, rgba(212, 175, 55, .14), rgba(212, 175, 55, .04));
-  color: rgba(240, 226, 190, .92);
-  font-size: .78rem;
-  line-height: 1.35;
-  transition: border-color .2s ease, background .2s ease, color .2s ease;
+  padding: 12px 20px;
+  color: rgba(255, 255, 255, .78);
+  font-size: .85rem;
+  line-height: 1.45;
 }
 .hotel-region-hint::before {
   content: "";
@@ -109,10 +104,7 @@
     center / 12px no-repeat;
 }
 .hotel-region-hint.is-matched {
-  border-color: rgba(212, 175, 55, .6);
-  border-left-color: var(--gold, #d4af37);
-  background: linear-gradient(90deg, rgba(212, 175, 55, .28), rgba(212, 175, 55, .1));
-  color: #f4e6bd;
+  color: var(--gold-light);
   font-weight: 600;
 }
 .hotel-region-hint.is-matched::before {

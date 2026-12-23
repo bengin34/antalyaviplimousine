@@ -1,6 +1,6 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react";
-import { Controller, useForm, type FieldError } from "react-hook-form";
+import { Controller, useForm, type FieldError, type FieldErrors } from "react-hook-form";
 import { LazyPhoneInput, preloadPhoneInput } from "./LazyPhoneInput";
 import { bookableRouteSlugs, routeCatalog } from "../../../src/routes.js";
 import { useLanguage } from "../i18n";
@@ -13,7 +13,6 @@ import {
   buildPublicBookingPayload,
   confirmedPriceCopy,
   createPublicBookingSchema,
-  fetchLivePriceOverrides,
   inclusiveDayCount,
   isDepartureJourney,
   journeyTouchesAirport,
@@ -28,7 +27,6 @@ import {
   ultraLuxOf,
   ultraLuxVehicles,
   vehicleMaxGuests,
-  type LivePriceOverrides,
   type PublicBookingValues,
 } from "../lib/booking";
 import { shouldApplyFlightArrival, verifyFlightNumber, type FlightResult } from "../lib/flight-verification";
@@ -36,6 +34,7 @@ import { domain } from "../lib/site";
 import { UltraLuxPicker } from "./UltraLuxPicker";
 import { ultraLuxCopy } from "../lib/ultra-lux-copy";
 import { track } from "../lib/track";
+import { useLivePrices } from "../lib/live-prices";
 
 /**
  * The Land of Legends form (its schema, hotel distances and pricing) is only
@@ -56,7 +55,10 @@ function LandOfLegendsFormPlaceholder() {
 const faqUrlForLanguage = (language: string) =>
   `${domain}${language === "en" ? "" : `/${language}`}/#faq`;
 
-type RouteSelection = { route: string; vehicle: "vito" | "sprinter"; nonce: number };
+type RouteSelection = { route: string; vehicle: "vito" | "sprinter"; nonce: number; hotel?: IndexedHotel };
+
+const step1Fields = ["tripType", "pickup", "destination", "vehicle", "guests", "hotelName", "dropoffHotelName"] as const;
+const contactFields = ["customerName", "customerPhone", "customerEmail"] as const;
 
 const todayISO = () => {
   const date = new Date();
@@ -163,7 +165,7 @@ export function BookingForm({
   const [confirmation, setConfirmation] = useState<{ ref: string; whatsapp: string; message: string } | null>(null);
   const [pendingDailyBooking, setPendingDailyBooking] = useState<PublicBookingValues | null>(null);
   const [fuelAcknowledged, setFuelAcknowledged] = useState(false);
-  const [liveOverrides, setLiveOverrides] = useState<LivePriceOverrides>({});
+  const liveOverrides = useLivePrices() ?? undefined;
   const [hotelMatch, setHotelMatch] = useState<IndexedHotel | null>(null);
   const [hotelNotListed, setHotelNotListed] = useState(false);
   const [dropoffHotelMatch, setDropoffHotelMatch] = useState<IndexedHotel | null>(null);
@@ -345,24 +347,22 @@ export function BookingForm({
   }, [setValue]);
 
   useEffect(() => {
-    let cancelled = false;
-    void fetchLivePriceOverrides().then((overrides) => {
-      if (!cancelled) setLiveOverrides(overrides);
-    });
-    return () => {
-      cancelled = true;
-    };
-  }, []);
-
-  useEffect(() => {
     if (!selection) return;
     setValue("destination", selection.route, { shouldValidate: true });
     setValue("vehicle", selection.vehicle, { shouldValidate: true });
-    if (!isDailyChauffeur) setStep(2);
+    const { hotel } = selection;
+    if (hotel) {
+      setValue("hotelName", hotel.name);
+      setValue("hotelRegion", hotel.region);
+      // The quote floors by the hotel's own distance, which this data holds.
+      void preloadHotelData().then(() => setHotelMatch(hotel));
+    }
+    // Step 1, not 2: the hotel name is asked there and the booking needs it.
+    setStep(1);
     if (scrollOnSelect) {
       document.querySelector("#booking")?.scrollIntoView({ behavior: "smooth" });
     }
-  }, [scrollOnSelect, selection, setValue, isDailyChauffeur]);
+  }, [scrollOnSelect, selection, setValue]);
 
   useEffect(() => {
     if (isDailyChauffeur) setStep(1);
@@ -484,6 +484,14 @@ export function BookingForm({
     window.gtag?.("event", "booking_submitted", { route: formValues.destination, price: quote.price });
     track("booking_submitted", { route: formValues.destination, price: quote.price, vehicle: formValues.vehicle });
     void createValidatedBooking(formValues);
+  };
+
+  // A field that fails on submit may sit on a step that is not on screen;
+  // go to it, or the button appears to do nothing.
+  const showFirstInvalidStep = (invalid: FieldErrors<PublicBookingValues>) => {
+    if (isDailyChauffeur) return;
+    if (step1Fields.some((field) => invalid[field])) setStep(1);
+    else if (!contactFields.some((field) => invalid[field])) setStep(2);
   };
 
   const confirmDailyBooking = () => {
@@ -770,7 +778,7 @@ export function BookingForm({
           </div>
         )}
 
-        <form className={`booking-card${excursion ? " is-excursion" : ""}`} id="quote-form" noValidate onSubmit={handleSubmit(submit)}>
+        <form className={`booking-card${excursion ? " is-excursion" : ""}`} id="quote-form" noValidate onSubmit={handleSubmit(submit, showFirstInvalidStep)}>
 
           {/* ── Step 1: Route + instant price ─────────────────────── */}
           {(isDailyChauffeur || step === 1) && (

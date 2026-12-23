@@ -1709,3 +1709,93 @@ select.ledger-cell-input { width: auto; text-align: left; }
 .inbox-send.driver { display: inline-flex; align-items: center; justify-content: center; text-decoration: none; border-color: rgba(100, 160, 255, 0.4); color: var(--blue); }
 .inbox-footer { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .inbox-dismiss { border: none; background: none; color: var(--text-muted); font-size: 12px; text-decoration: underline; cursor: pointer; padding: 8px 0; }
+
+/* ── Gün akışı ───────────────────────────────────────────────────── */
+.day-board {
+  margin: 12px;
+  padding: 16px;
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.day-board-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+.day-board-head h2 { font-size: 17px; font-weight: 700; }
+.day-board-head p { margin-top: 3px; color: var(--text-muted); font-size: 13px; }
+.day-board-head p strong { color: var(--text); font-variant-numeric: tabular-nums; }
+.day-board-head .budget-periods { flex: 0 1 auto; }
+.day-board-head .budget-periods button { min-height: 40px; }
+.day-board-scroll { position: relative; margin-top: 14px; overflow-x: auto; scrollbar-color: var(--border) transparent; scrollbar-width: thin; }
+.day-board-grid { position: relative; padding-bottom: 6px; }
+.day-board-lane { display: flex; border-top: 1px solid var(--border-soft); }
+.day-board-vehicle {
+  position: sticky;
+  z-index: 2;
+  left: 0;
+  display: flex;
+  flex: 0 0 72px;
+  align-items: center;
+  background: var(--surface);
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+.day-board-track {
+  position: relative;
+  flex: 1;
+  height: 56px;
+  background-image: linear-gradient(90deg, var(--border-soft) 1px, transparent 1px);
+}
+.day-board-hours { height: 24px; margin-left: 72px; background: none; }
+.day-board-hours span {
+  position: absolute;
+  color: var(--text-muted);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+.day-board-hours span:last-child { transform: translateX(-100%); }
+.day-board-job {
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+  padding: 0 6px 0 0;
+  border: 0;
+  background: none;
+  color: var(--text);
+  cursor: pointer;
+  text-align: left;
+}
+.day-board-job-text { overflow: hidden; font-size: 12px; text-overflow: ellipsis; white-space: nowrap; }
+.day-board-job-text strong { font-variant-numeric: tabular-nums; }
+.day-board-bar { display: block; height: 10px; border-radius: 4px; background: var(--blue); }
+.day-board-job.is-large .day-board-bar { background: var(--green); }
+.day-board-job.is-done { color: var(--text-muted); }
+.day-board-job.is-done .day-board-bar { background: var(--grey); opacity: 0.55; }
+.day-board-job:hover .day-board-job-text { text-decoration: underline; }
+.day-board-now { position: absolute; z-index: 1; top: 0; bottom: 0; width: 2px; background: var(--red); pointer-events: none; }
+.day-board-untimed { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 12px; color: var(--orange); font-size: 13px; }
+.day-board-untimed button {
+  min-height: 40px;
+  padding: 0 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--orange-bg);
+  color: var(--orange);
+  cursor: pointer;
+}
+.day-board-note { margin-top: 10px; color: var(--text-muted); font-size: 12px; }
+
+@media (min-width: 900px) {
+  .day-board { margin: 0 0 24px; padding: 20px 24px; }
+}
+
+/* Uzun yapılacak listesi solda, raporlar yanında: arada boş sütun kalmaz. */
+@media (min-width: 1100px) {
+  .funnel-content { grid-template-rows: auto auto auto 1fr; }
+  .funnel-content > .budget-kpi-grid { grid-column: 1 / -1; }
+  .funnel-content > .budget-section { grid-column: 6 / -1; }
+  .funnel-content > .budget-kpi-grid + .budget-section { grid-column: 1 / 6; grid-row: 2 / span 3; }
+}

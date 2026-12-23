@@ -1,6 +1,7 @@
 import { vehicleShortLabel } from './NewBookingPage'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { AdminTabs, Topbar } from '../components/AdminChrome'
+import { DayBoard } from '../components/DayBoard'
 import { MonthCalendar } from '../components/MonthCalendar'
 import { fmtLiveDate, fmtPrice, fmtShortDateWithWeekday, fmtSyncTime, fmtTime, ISTANBUL_TIME_ZONE, offsetISO, statusLabel, todayISO } from '../lib/format'
 import { supabase } from '../lib/supabase'
@@ -129,6 +130,15 @@ function PaymentInfo({ card }: { card: TimelineCard }) {
   return <div className="card-info-item full payment-info payment-info-collect"><span className="card-info-label">Gidiş ücreti</span><div className="card-info-value"><strong>€{fmtPrice(half)}</strong><small>{paymentMethod}</small></div></div>
 }
 
+function detailHash(card: TimelineCard, isPast: boolean, isCancelled = false) {
+  const params = new URLSearchParams()
+  if (card._isReturn) params.set('leg', 'return')
+  if (isPast) params.set('from', 'past')
+  else if (isCancelled) params.set('from', 'cancelled')
+  const query = params.toString()
+  return `#detail/${encodeURIComponent(card.booking_ref)}${query ? `?${query}` : ''}`
+}
+
 function BookingCard({ card, now, isPast, isCancelled, isNew, navigate, confirmPast, confirming, confirmFailed }: {
   card: TimelineCard; now: Date; isPast: boolean; isCancelled: boolean; isNew: boolean; navigate: Navigate
   confirmPast: (ref: string) => Promise<void>; confirming: string | null; confirmFailed: string | null
@@ -154,14 +164,7 @@ function BookingCard({ card, now, isPast, isCancelled, isNew, navigate, confirmP
   const flightTimeText = card._flightDepartureTime
     ? ` · kalkış ${fmtTime(card._flightDepartureTime)}`
     : showSeparateFlightArrival ? ` · varış ${fmtTime(card.flight_arrival_time)}` : ''
-  const open = () => {
-    const params = new URLSearchParams()
-    if (card._isReturn) params.set('leg', 'return')
-    if (isPast) params.set('from', 'past')
-    else if (isCancelled) params.set('from', 'cancelled')
-    const query = params.toString()
-    navigate(`#detail/${encodeURIComponent(card.booking_ref)}${query ? `?${query}` : ''}`)
-  }
+  const open = () => navigate(detailHash(card, isPast, isCancelled))
   const gotoReturn = () => {
     const element = document.querySelector<HTMLElement>(`.card[data-ref="${CSS.escape(card.booking_ref)}"][data-return="true"]`)
     let details = element?.closest('details')
@@ -248,6 +251,7 @@ export default function TimelinePage({ navigate, initialDate }: { navigate: Navi
   const [confirmFailed, setConfirmFailed] = useState<string | null>(null)
   const [calendarMonth, setCalendarMonth] = useState(today.slice(0, 7))
   const [selectedCalendarDate, setSelectedCalendarDate] = useState<string | null>(null)
+  const [boardDate, setBoardDate] = useState(today)
   const [expandedDays, setExpandedDays] = useState<Set<string>>(() => new Set([today]))
   const [allCalendarCounts, setAllCalendarCounts] = useState<Map<string, number>>(new Map())
   const [cancelledRows, setCancelledRows] = useState<Booking[] | null>(null)
@@ -435,6 +439,9 @@ export default function TimelinePage({ navigate, initialDate }: { navigate: Navi
     }
     return map
   }, [visibleCards])
+  const boardCards = useMemo(() => groups.get(boardDate) ?? [], [groups, boardDate])
+  const boardDays: Array<[string, string]> = [[today, 'Bugün'], [tomorrow, 'Yarın']]
+  if (boardDate !== today && boardDate !== tomorrow) boardDays.push([boardDate, fmtShortDateWithWeekday(boardDate)])
   const hasBookings = [...groups.values()].some(group => group.length)
   const inboxCount = bookings && !cachedOnly ? countAwaitingConfirmation(bookings, today) : undefined
 
@@ -442,6 +449,7 @@ export default function TimelinePage({ navigate, initialDate }: { navigate: Navi
 
   const selectCalendarDate = (date: string) => {
     setSelectedCalendarDate(date)
+    setBoardDate(date)
     setExpandedDays(previous => new Set(previous).add(date))
     const scroll = () => requestAnimationFrame(() => {
       const day = document.getElementById(`timeline-day-${date}`)
@@ -461,7 +469,7 @@ export default function TimelinePage({ navigate, initialDate }: { navigate: Navi
       <div className="stat stat-gelecek-rez"><div className="stat-number">{futureCount ?? '…'}</div><div className="stat-label">Gelecek Rez.</div></div>
     </div>
     <div className="timeline-statusbar"><div className="live-clock-wrap"><span>{fmtLiveDate(now)}</span><strong>{fmtSyncTime(now)}</strong></div><div className="sync-wrap"><span>{syncStatus}</span><button className="sync-button" type="button" aria-label="Transferleri yenile" disabled={refreshing} onClick={() => void refresh()}>↻</button></div></div>
-    {inboxCount ? <button className="inbox-banner" type="button" onClick={() => navigate('#inbox')}><span aria-hidden="true">🆕</span><span><strong>{inboxCount} yeni rezervasyon</strong> onay mesajı bekliyor</span><span className="inbox-banner-go" aria-hidden="true">›</span></button> : null}
+    {inboxCount ? <button className="inbox-banner" type="button" onClick={() => navigate('#inbox')}><span><strong>{inboxCount} yeni rezervasyon</strong> onay mesajı bekliyor</span><span className="inbox-banner-go" aria-hidden="true">›</span></button> : null}
     <div className="search-bar"><input className="search-input" type="search" placeholder="İsim, telefon, kod veya güzergah ara… (tüm tarihler)" autoComplete="off" value={search} onChange={event => setSearch(event.target.value)} /></div>
     {offlineMessage && <div className="offline-banner">{offlineMessage}</div>}
     <div className="scroll-area timeline-scroll-area">
@@ -469,7 +477,9 @@ export default function TimelinePage({ navigate, initialDate }: { navigate: Navi
         {searchLoading && !searchResults ? <div className="empty"><div>Aranıyor…</div></div>
           : searchCards.length === 0 ? <div className="empty"><div className="empty-icon">🔍</div><div>{`"${searchTerm}" için sonuç bulunamadı`}</div></div>
           : <>{searchCards.map(renderCard)}</>}
-      </div> : <div className={`timeline-layout${bookings ? '' : ' is-loading'}`}>
+      </div> : <>
+      {bookings && !cachedOnly && <DayBoard days={boardDays} date={boardDate} onDateChange={setBoardDate} cards={boardCards} nowMinutes={boardDate === today ? (istanbulWallClock(now) / 60_000) % 1440 : null} onOpen={card => navigate(detailHash(card, isCardPast(card, today)))} />}
+      <div className={`timeline-layout${bookings ? '' : ' is-loading'}`}>
         {bookings && <aside className="timeline-calendar-rail"><MonthCalendar month={calendarMonth} today={today} counts={allCalendarCounts} selectedDate={selectedCalendarDate} onMonthChange={month => { setCalendarMonth(month); setSelectedCalendarDate(null) }} onSelectDate={selectCalendarDate} /></aside>}
         <div className="timeline-groups">
           {!bookings ? <div className="empty"><div>Yükleniyor…</div></div> : !hasBookings ? <div className="empty"><div className="empty-icon">📅</div><div>{cachedOnly ? 'Önbellekte bugünkü transfer yok' : 'Gelecek transfer yok'}</div></div> :
@@ -499,7 +509,8 @@ export default function TimelinePage({ navigate, initialDate }: { navigate: Navi
             <div className="day-content">{cancelledLoading && !cancelledRows ? <div className="empty"><div>Yükleniyor…</div></div> : cancelledCards.length === 0 ? <div className="empty"><div>İptal edilen transfer yok</div></div> : cancelledCards.map(renderCard)}</div>
           </details>}
         </div>
-      </div>}
+      </div>
+      </>}
     </div>
   </>
 }

@@ -12,6 +12,7 @@ function transferDisplayTime(card: Booking & { _isReturn?: boolean; _displayTime
 }
 
 function transferRoute(card: Booking & { _isReturn?: boolean }) {
+  if (card.trip_type === 'daily_chauffeur') return `${locationLabel(card.pickup_location)} · Günlük kiralama, esnek güzergâh`
   const pickup = card.pickup_location
   const dropoff = card.dropoff_location
   return `${locationLabel(pickup)} → ${locationLabel(dropoff ?? '')}`
@@ -56,7 +57,7 @@ export default function DriverCommsPage({ navigate }: { navigate: Navigate }) {
   const waURL = useMemo(() => driverWhatsappURL(message), [message])
 
   return <>
-    <Topbar navigate={navigate} title="📱 Şoför İletişimi" back="#timeline" />
+    <Topbar navigate={navigate} title="Şoför İletişimi" back="#timeline" />
 
     <div className="driver-comms-page">
       <div className="driver-comms-controls">
