@@ -37,7 +37,7 @@ describe("canonical route catalogue", () => {
   test("keeps the Alanya fallback covering every sub-region within its own distance", () => {
     // A guest who cannot place their own hotel picks plain "Alanya", so that
     // price has to cover the sub-regions the index can land them in. It cannot
-    // cover all five and stay a €98 tariff: at 15 TRY/km the eastern end of
+    // cover all five and stay a €100 tariff: at 15 TRY/km the eastern end of
     // Alanya costs more to reach than the fallback charges. What it can do —
     // and what this pins — is cover everything out to its own 125 km.
     const covered = Object.entries(routeCatalog)
@@ -50,7 +50,7 @@ describe("canonical route catalogue", () => {
   });
 
   test("names the Alanya sub-regions the fallback under-quotes", () => {
-    // Kargıcak and Demirtaş cost more to reach than the €98 fallback charges,
+    // Kargıcak and Demirtaş cost more to reach than the €100 fallback charges,
     // so a guest there who cannot name their hotel is under-quoted and the
     // transfer wants confirming by hand. Doğu Alanya now sits level with the
     // fallback rather than above it. This is a deliberate, bounded exposure —

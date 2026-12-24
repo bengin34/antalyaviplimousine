@@ -83,19 +83,19 @@ export const hotelSlug = (name) =>
  * @type {Readonly<Record<string, IndexRegionSlug>>}
  */
 export const districtRegions = Object.freeze({
-  // Antalya — €38 Vito
+  // Antalya — €40 Vito
   "Antalya merkez": "antalya",
   "Konyaaltı": "antalya",
   "Lara": "antalya",
   "Kundu": "antalya",
   "Aksu": "antalya",
-  // Belek — €43 Vito
+  // Belek — €45 Vito
   "Belek": "belek",
   "Kadriye": "belek",
   "Serik": "belek",
-  // Boğazkent — €48 Vito
+  // Boğazkent — €50 Vito
   "Boğazkent": "bogazkent",
-  // Side — €53 Vito
+  // Side — €55 Vito
   "Side": "side",
   "Kumköy": "side",
   "Gündoğdu": "side",
@@ -103,41 +103,41 @@ export const districtRegions = Object.freeze({
   "Sorgun": "side",
   "Titreyengöl": "side",
   "Çolaklı": "side",
-  // Manavgat — €53 Vito
+  // Manavgat — €55 Vito
   "Manavgat": "manavgat",
-  // Manavgat/Kızılağaç — €73 Vito
+  // Manavgat/Kızılağaç — €75 Vito
   "Kızılağaç": "kizilagac",
   "Kızılot": "kizilagac",
-  // Kemer — €58 Vito
+  // Kemer — €60 Vito
   "Kemer": "kemer",
   "Beldibi": "kemer",
   "Göynük": "kemer",
   "Kiriş": "kemer",
   "Çamyuva": "kemer",
-  // Tekirova — €78 Vito
+  // Tekirova — €80 Vito
   "Tekirova": "tekirova",
-  // Kumluca/Adrasan — €123 Vito
+  // Kumluca/Adrasan — €125 Vito
   "Kumluca": "kumluca",
   "Adrasan": "kumluca",
-  // Kaş — €173 Vito
+  // Kaş — €175 Vito
   "Kaş": "kas",
-  // Batı Alanya — €73 Vito
+  // Batı Alanya — €75 Vito
   "Okurcalar": "alanya_bati",
   "İncekum": "alanya_bati",
   "Avsallar": "alanya_bati",
   "Türkler": "alanya_bati",
   "Payallar": "alanya_bati",
   "Konaklı": "alanya_bati",
-  // Alanya merkez — €78 Vito
+  // Alanya merkez — €95 Vito
   "Alanya merkez": "alanya_merkez",
   "Oba": "alanya_merkez",
   "Tosmur": "alanya_merkez",
-  // Doğu Alanya — €83 Vito
+  // Doğu Alanya — €100 Vito
   "Kestel": "alanya_dogu",
   "Mahmutlar": "alanya_dogu",
-  // Kargıcak — €93 Vito
+  // Kargıcak — €110 Vito
   "Kargıcak": "kargicak",
-  // Demirtaş — €103 Vito
+  // Demirtaş — €105 Vito
   "Demirtaş": "demirtas",
 });
 
@@ -480,11 +480,11 @@ const seedRows = [
  * @type {readonly string[]}
  */
 export const priceBoundaryDistricts = Object.freeze([
-  "Çamyuva", "Tekirova",     // kemer €58 ↔ tekirova €78 — the widest gap left
-  "Kundu", "Aksu",           // antalya €38 ↔ belek €43
-  "Belek", "Boğazkent",      // belek €43 ↔ bogazkent €48 ↔ side €53
-  "Çolaklı", "Kızılot",      // side €53 ↔ kizilagac €73
-  "Kızılağaç", "Okurcalar",  // kizilagac €73 = alanya_bati €73 — level, still worth reviewing for the Sprinter gap
+  "Çamyuva", "Tekirova",     // kemer €60 ↔ tekirova €80 — the widest gap left
+  "Kundu", "Aksu",           // antalya €40 ↔ belek €45
+  "Belek", "Boğazkent",      // belek €45 ↔ bogazkent €50 ↔ side €55
+  "Çolaklı", "Kızılot",      // side €55 ↔ kizilagac €75
+  "Kızılağaç", "Okurcalar",  // kizilagac €75 = alanya_bati €75 — level, still worth reviewing for the Sprinter gap
 ]);
 
 /**
