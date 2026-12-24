@@ -12,7 +12,7 @@ export const it: TransferLandingCopy = {
   heroHeading: (name) => `Aeroporto di Antalya → ${name}: transfer privato`,
   heroCta: "Prenota il transfer",
   heroTrust: [
-    "Fino a 7 persone",
+    "Fino a 6 persone",
     "Nessun pagamento anticipato",
     "Pagamento direttamente all’autista",
     "Prezzo totale fisso, senza costi nascosti",

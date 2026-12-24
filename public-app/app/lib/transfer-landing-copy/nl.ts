@@ -11,7 +11,7 @@ export const nl: TransferLandingCopy = {
   heroHeading: (name) => `Luchthaven Antalya → ${name}: privétransfer`,
   heroCta: "Transfer boeken",
   heroTrust: [
-    "Tot 7 personen",
+    "Tot 6 personen",
     "Geen vooruitbetaling",
     "Betaling direct aan de chauffeur",
     "Vaste totaalprijs, geen verborgen kosten",

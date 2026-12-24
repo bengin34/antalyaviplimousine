@@ -13,7 +13,7 @@ export const zh: TransferLandingCopy = {
   heroHeading: (name) => `安塔利亚机场 → ${name}专车接送`,
   heroCta: "预订接送",
   heroTrust: [
-    "最多7位乘客",
+    "最多6位乘客",
     "无需预付",
     "直接向司机付款",
     "总价固定，无隐藏费用",

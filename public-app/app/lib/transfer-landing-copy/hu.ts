@@ -12,7 +12,7 @@ export const hu: TransferLandingCopy = {
   heroHeading: (name) => `Antalya repülőtér → ${name}: privát transzfer`,
   heroCta: "Transzfer rendelése",
   heroTrust: [
-    "Legfeljebb 7 személy",
+    "Legfeljebb 6 személy",
     "Előre fizetés nélkül",
     "Fizetés közvetlenül a sofőrnek",
     "Fix végösszeg, rejtett költségek nélkül",

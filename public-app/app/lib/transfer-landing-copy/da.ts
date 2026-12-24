@@ -12,7 +12,7 @@ export const da: TransferLandingCopy = {
   heroHeading: (name) => `Antalya Lufthavn → ${name}: privat transfer`,
   heroCta: "Bestil transfer",
   heroTrust: [
-    "Op til 7 personer",
+    "Op til 6 personer",
     "Ingen forudbetaling",
     "Betaling direkte til chaufføren",
     "Fast samlet pris, ingen skjulte gebyrer",

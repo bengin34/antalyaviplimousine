@@ -7,6 +7,8 @@ import { faqAnchor, homeFaqGroups, resolveFaqAnchor } from "../lib/faq";
 import { track } from "../lib/track";
 import { blogPath, blogText, isArticleLanguage } from "../lib/blog-paths";
 import { BookingForm } from "./BookingForm";
+import { Fare } from "./Fare";
+import { FareFinder } from "./FareFinder";
 import { Header } from "./Header";
 import { Icon } from "./Icon";
 
@@ -66,84 +68,72 @@ const reviews = [
   [
     "L.E",
     "LE",
-    "5 days ago",
     "It was a perfect experience — I recommend them :)",
     "🇫🇷 France",
   ],
   [
     "M.Ö",
     "MÖ",
-    "2 months ago",
     "I found them online and booked after reading the reviews — so glad I did. The car was air-conditioned and spotless, and the driver was very friendly. They never left us struggling in the Antalya heat. Thank you.",
     "🇹🇷 Turkey",
   ],
   [
     "R.M",
     "RM",
-    "1 week ago",
     "Thank you for your service. The driver was very patient — it was perfect 👌🙏❤️",
     "🇩🇿 Algeria",
   ],
   [
     "A.K",
     "AK",
-    "2 months ago",
     "I had no issues at all during my transfer. The vehicles were new and clean, and they give the utmost importance to driving safety. Thank you.",
     "🇹🇷 Turkey",
   ],
   [
     "P.V",
     "PV",
-    "1 week ago",
     "Perfect service.",
     "🇧🇪 Belgium",
   ],
   [
     "A.KA",
     "AK",
-    "2 months ago",
     "We had a wonderful trip — cold refreshments on board, great comfort, and a smooth drive. It truly deserves 5 stars 😊",
     "🇹🇷 Turkey",
   ],
   [
     "M.A",
     "MA",
-    "3 weeks ago",
     "I highly recommend them.",
     "🇸🇦 Saudi Arabia",
   ],
   [
     "E.D",
     "ED",
-    "2 months ago",
     "It was a journey with excellent service. We were picked up right on time and the vehicle was very comfortable. Our driver was a true professional and got us there safely. We'll choose you again on our next trip. Thank you.",
     "🇹🇷 Turkey",
   ],
   [
     "A.I",
     "AI",
-    "2 months ago",
     "We received support for our transfer in Antalya and were extremely satisfied. Many thanks to Antalya VIP Tourism for helping us with a super-luxurious vehicle and such a kind, friendly manner. Coming from Germany, getting service like this made us very happy. I highly recommend them to anyone who needs an airport–hotel transfer.",
     "🇩🇪 Germany",
   ],
   [
     "R.Ö",
     "RÖ",
-    "2 months ago",
     "A genuinely attentive company — I recommend them to everyone. The staff were very helpful from the very first moment. Thanks for everything.",
     "🇳🇱 Netherlands",
   ],
   [
     "E.Y",
     "EY",
-    "2 months ago",
     "It was flawless. Thank you!",
     "🇸🇦 Saudi Arabia",
   ],
   [
     "D.E",
     "DE",
-    "2 months ago",
     "A reliable, friendly team. You can choose them with complete peace of mind.",
     "🇩🇪 Germany",
   ],
@@ -343,9 +333,9 @@ export function HomePage({ initialLanguage }: { initialLanguage: string }) {
         };
   const fleetPhoto = fleetPhotos[fleetPhotoIndex % fleetPhotos.length];
 
-  const bookRoute = (route: string, vehicle: Vehicle = "vito") => {
-    window.gtag?.("event", "route_selected", { route, vehicle, source: "home_page" });
-    track("route_selected", { route, vehicle, source: "home_page" });
+  const bookRoute = (route: string, vehicle: Vehicle = "vito", source = "home_page") => {
+    window.gtag?.("event", "route_selected", { route, vehicle, source });
+    track("route_selected", { route, vehicle, source });
     setSelection({ route, vehicle, nonce: Date.now() });
   };
   // The rail is not natively scrollable any more, so it earns its tab stop by
@@ -509,11 +499,6 @@ export function HomePage({ initialLanguage }: { initialLanguage: string }) {
                 <span />
                 <p>{t("heroEyebrow", "Private chauffeur service · Antalya")}</p>
               </div>
-              <div className="campaign-badge reveal">
-                <span>{t("campaignBadge", "Online special")}</span>
-                <strong>{t("campaignDiscount", "25% off")}</strong>
-                <span>{t("campaignScope", "all transfer prices")}</span>
-              </div>
               <h1 className="reveal">
                 <LineBreakText
                   value={t(
@@ -528,15 +513,7 @@ export function HomePage({ initialLanguage }: { initialLanguage: string }) {
                   "Private chauffeur-driven transfers from Antalya Airport to Belek, Side, Kemer and Alanya.",
                 )}
               </p>
-              <div className="hero-buttons reveal">
-                <a className="button button-gold" href="#booking">
-                  <span>{t("bookTransfer", "Book your transfer")}</span>
-                  <Icon name="arrow-right" className="icon" />
-                </a>
-                <a className="button button-glass" href="#booking">
-                  {t("instantQuote", "Get instant quote")}
-                </a>
-              </div>
+              <FareFinder onBook={(route, vehicle) => bookRoute(route, vehicle, "hero_finder")} />
               {language === "de" && <ul className="hero-payment-trust reveal"><li>Keine Vorauszahlung erforderlich</li><li>Zahlung direkt beim Fahrer</li><li>Fester Gesamtpreis</li><li>Keine versteckten Gebühren</li></ul>}
             </div>
             <div className="hero-proof reveal">
@@ -611,7 +588,7 @@ export function HomePage({ initialLanguage }: { initialLanguage: string }) {
                   {routeCatalog[slug].names[
                     language as keyof (typeof routeCatalog)[typeof slug]["names"]
                   ] ?? routeCatalog[slug].names.en}{" "}
-                  <strong>€{routeCatalog[slug].prices.vito}</strong>
+                  <Fare slug={slug} vehicle="vito" />
                 </button>
               ),
             )}
@@ -966,9 +943,6 @@ export function HomePage({ initialLanguage }: { initialLanguage: string }) {
             </p>
           </div>
           <div className="route-slider-toolbar">
-            <span className="route-slider-hint">
-              {t("discountPricesShown", "Online -25% prices shown")}
-            </span>
             <div className="route-slider-controls">
               <button
                 className="route-slider-button route-slider-prev"
@@ -1051,7 +1025,7 @@ export function HomePage({ initialLanguage }: { initialLanguage: string }) {
                           type="button"
                           onClick={() => bookRoute(slug)}
                         >
-                          <strong>€{route.prices.vito}</strong>
+                          <Fare slug={slug} vehicle="vito" />
                           <Icon name="arrow-up-right" />
                         </button>
                       </div>
@@ -1108,7 +1082,7 @@ export function HomePage({ initialLanguage }: { initialLanguage: string }) {
             <div className={`review-marquee${reviewsPaused ? " is-paused" : ""}`}>
               <div className="review-track">
                 {[...reviews, ...reviews].map(
-                  ([name, initials, time, review, country], index) => (
+                  ([name, initials, review, country], index) => (
                     <a
                       className="review-card"
                       href="https://www.google.com/maps/place/Antalya+Vip+Tourism/@36.7321721,30.4262099,17z"
@@ -1130,7 +1104,6 @@ export function HomePage({ initialLanguage }: { initialLanguage: string }) {
                           <strong>{name}</strong>
                         </div>
                         <div className="review-meta">
-                          <time>{time}</time>
                           <span className="review-country">
                             {country.split(" ")[0]}
                           </span>

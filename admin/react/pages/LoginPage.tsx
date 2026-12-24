@@ -20,7 +20,7 @@ export default function LoginPage({ onSuccess, notice = '' }: { onSuccess: () =>
 
   return (
     <div className="login-wrap">
-      <div className="login-title">🚗 VIP Yönetim</div>
+      <div className="login-title">VIP Yönetim</div>
       <form className="login-form" onSubmit={submit}>
         <input className="input" type="email" value={email} onChange={event => setEmail(event.target.value)} placeholder="E-posta" autoComplete="email" required />
         <input className="input" type="password" value={password} onChange={event => setPassword(event.target.value)} placeholder="Şifre" autoComplete="current-password" required />

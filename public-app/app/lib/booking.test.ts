@@ -62,8 +62,8 @@ describe("public booking contract", () => {
   });
 
   test("calculates one-way and round-trip prices from the canonical route", () => {
-    expect(quoteFor(base)).toEqual({ price: 53, originalPrice: 63 });
-    expect(quoteFor({ ...base, tripType: "round_trip" })).toEqual({ price: 106, originalPrice: 126 });
+    expect(quoteFor(base)).toEqual({ price: 55, originalPrice: 65 });
+    expect(quoteFor({ ...base, tripType: "round_trip" })).toEqual({ price: 110, originalPrice: 130 });
   });
 
   test("builds the existing Edge Function payload", () => {
@@ -113,7 +113,7 @@ describe("airport-bound journeys", () => {
   test("prices the return on the hotel's region, at the same fixed price", () => {
     const returning = { ...base, pickup: "hotel" as const, destination: "airport", hotelRegion: "side" };
     expect(quoteFor(returning)).toEqual(quoteFor(base));
-    expect(quoteFor({ ...returning, hotelRegion: "belek" })).toEqual({ price: 43, originalPrice: 53 });
+    expect(quoteFor({ ...returning, hotelRegion: "belek" })).toEqual({ price: 45, originalPrice: 55 });
   });
 
   test("falls back to a manual quote when the hotel's region is unknown", () => {
@@ -123,7 +123,7 @@ describe("airport-bound journeys", () => {
   });
 
   test("ignores the hotel's region when the guest is heading to a region", () => {
-    expect(quoteFor({ ...base, destination: "belek", hotelRegion: "alanya" })).toEqual({ price: 43, originalPrice: 53 });
+    expect(quoteFor({ ...base, destination: "belek", hotelRegion: "alanya" })).toEqual({ price: 45, originalPrice: 55 });
   });
 });
 
@@ -144,7 +144,7 @@ describe("per-hotel band pricing", () => {
   });
 
   test("an unmatched hotel keeps the flat region price", () => {
-    expect(quoteFor({ ...base, destination: "side" }).price).toBe(53);
+    expect(quoteFor({ ...base, destination: "side" }).price).toBe(55);
   });
 });
 
@@ -179,7 +179,7 @@ describe("what the confirmation screen promises about the price", () => {
 describe("hotel-to-hotel journeys", () => {
   // Alanya centre (125 km out) to Side (65 km out), 65 km apart on the coast
   // road: 255 vehicle km against the 250 an airport transfer to Alanya takes.
-  // The journey is Alanya's, so Alanya centre's €93 anchors it, not Side's €53.
+  // The journey is Alanya's, so Alanya centre's €95 anchors it, not Side's €55.
   const leavingAlanya = {
     ...base,
     pickup: "hotel" as const,
@@ -190,7 +190,7 @@ describe("hotel-to-hotel journeys", () => {
   };
 
   test("prices the journey on the farther end, not on where it happens to finish", () => {
-    expect(quoteFor(leavingAlanya).price).toBe(95);
+    expect(quoteFor(leavingAlanya).price).toBe(97);
   });
 
   test("costs the same in both directions", () => {
@@ -201,17 +201,17 @@ describe("hotel-to-hotel journeys", () => {
   test("charges the detour when the journey crosses the city", () => {
     // Alanya centre to Kemer is driven in past the airport and back out: 175
     // equivalent km, 50 of them beyond Alanya's own journey.
-    expect(quoteFor({ ...leavingAlanya, destination: "kemer" }).price).toBe(123);
+    expect(quoteFor({ ...leavingAlanya, destination: "kemer" }).price).toBe(125);
   });
 
   test("keeps the crossed-out price above the fare", () => {
     const quote = quoteFor(leavingAlanya);
-    expect(quote.originalPrice).toBe(105);
+    expect(quote.originalPrice).toBe(107);
     expect(quote.originalPrice).toBeGreaterThan(quote.price);
   });
 
   test("doubles for a round trip", () => {
-    expect(quoteFor({ ...leavingAlanya, tripType: "round_trip" }).price).toBe(190);
+    expect(quoteFor({ ...leavingAlanya, tripType: "round_trip" }).price).toBe(194);
   });
 
   test("follows the price the operator sets for the farther end", () => {
@@ -238,10 +238,10 @@ describe("hotel-to-hotel journeys", () => {
   });
 
   test("leaves airport transfers exactly where they were", () => {
-    expect(quoteFor({ ...base, destination: "belek" })).toEqual({ price: 43, originalPrice: 53 });
+    expect(quoteFor({ ...base, destination: "belek" })).toEqual({ price: 45, originalPrice: 55 });
     expect(quoteFor({ ...base, pickup: "hotel", destination: "airport", hotelRegion: "belek" }))
-      .toEqual({ price: 43, originalPrice: 53 });
-    expect(quoteFor({ ...base, destination: "alanya_merkez" })).toEqual({ price: 93, originalPrice: 103 });
+      .toEqual({ price: 45, originalPrice: 55 });
+    expect(quoteFor({ ...base, destination: "alanya_merkez" })).toEqual({ price: 95, originalPrice: 105 });
   });
 });
 
@@ -254,10 +254,10 @@ describe("original price never inverts below the floored live price", () => {
   });
 
   test("an unchanged hotel keeps its original discount framing", () => {
-    // base: side region, unmatched hotel -> price 53, originalPrice 63 (unchanged)
+    // base: side region, unmatched hotel -> price 55, originalPrice 65 (unchanged)
     const q = quoteFor({ ...base, destination: "side" });
-    expect(q.price).toBe(53);
-    expect(q.originalPrice).toBe(63);
+    expect(q.price).toBe(55);
+    expect(q.originalPrice).toBe(65);
   });
 });
 
@@ -420,8 +420,8 @@ describe("Ultra Lux Edition", () => {
 describe("transfer quote", () => {
   test("is the unit price times legs on every date", () => {
     const rt = { ...base, tripType: "round_trip" as const };
-    expect(quoteFor({ ...base, travelDate: "2026-11-10" }).price).toBe(53);
-    expect(quoteFor({ ...rt, travelDate: "2026-11-10" }).price).toBe(106);
+    expect(quoteFor({ ...base, travelDate: "2026-11-10" }).price).toBe(55);
+    expect(quoteFor({ ...rt, travelDate: "2026-11-10" }).price).toBe(110);
     expect(quoteFor({ ...rt, travelDate: "2026-11-10" }, { routePrices: { "side:vito": 76.5 } }).price).toBe(153);
   });
   test("unpriced departures stay 0", () => {

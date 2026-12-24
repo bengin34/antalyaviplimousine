@@ -31,10 +31,10 @@ const THIN_MARGIN_ROUTES = new Map([
   ["kapadokya:vito", "quoted by hand; the listed price is an anchor, not a tariff"],
   ["kapadokya:sprinter", "quoted by hand; the listed price is an anchor, not a tariff"],
   // The western strip is the one Alanya region held deliberately below the
-  // ladder: EUR 73 clears its own 105 km but earns under 10%. Kept level to
+  // ladder: EUR 75 clears its own 105 km but earns under 10%. Kept level to
   // stay competitive on the stretch guests shop hardest, not because the
   // number covers a driver's day.
-  ["alanya_bati:vito", "held at EUR 73 for the western strip; clears cost but earns under 10%"],
+  ["alanya_bati:vito", "held at EUR 75 for the western strip; clears cost but earns under 10%"],
 ]);
 
 describe("route tariffs against the profit model's own cost", () => {

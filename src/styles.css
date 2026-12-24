@@ -603,33 +603,165 @@ html[dir="rtl"] a[href^="tel:"] {
   line-height: 1.7;
 }
 
-.campaign-badge {
+.fare-finder {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  max-width: 660px;
+  margin-top: 34px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(8, 8, 8, 0.62);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+
+.fare-finder-destination {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 16px 22px 12px;
+}
+
+.fare-finder-destination > span {
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 13px;
+}
+
+.fare-finder-destination select {
+  width: 100%;
+  min-height: 40px;
+  padding: 0 28px 0 0;
+  border: 0;
+  appearance: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23e0c68d' stroke-width='1.5'%3E%3Cpath d='M1 1l5 5 5-5'/%3E%3C/svg%3E") right center no-repeat;
+  color: var(--white);
+  cursor: pointer;
+  font-family: var(--sans);
+  font-size: 20px;
+  text-overflow: ellipsis;
+}
+
+[dir="rtl"] .fare-finder-destination select {
+  padding: 0 0 0 28px;
+  background-position: left center;
+}
+
+.fare-finder-destination option {
+  background: var(--charcoal);
+  color: var(--white);
+}
+
+.fare-finder-vehicles {
+  display: flex;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-inline-start: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.fare-finder-vehicles label {
+  position: relative;
+  display: flex;
+  cursor: pointer;
+}
+
+.fare-finder-vehicles input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  cursor: pointer;
+  opacity: 0;
+}
+
+.fare-finder-vehicles label > span {
+  display: flex;
+  min-width: 104px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 0 16px;
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 15px;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.fare-finder-vehicles small {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  margin: 6px 0 22px;
-  padding: 9px 13px;
-  border: 1px solid rgba(224, 198, 141, 0.42);
-  background: rgba(8, 8, 8, 0.34);
-  color: rgba(255, 255, 255, 0.78);
-  font-size: 10px;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  -webkit-backdrop-filter: blur(12px);
-  backdrop-filter: blur(12px);
+  gap: 5px;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
 }
 
-.campaign-badge strong {
+.fare-finder-vehicles small .icon {
+  width: 14px;
+  height: 14px;
+}
+
+.fare-finder-vehicles label:hover > span {
+  color: var(--white);
+}
+
+.fare-finder-vehicles input:checked + span {
+  background: rgba(200, 169, 106, 0.2);
   color: var(--gold-light);
-  font-size: 12px;
-  letter-spacing: 0.1em;
 }
 
-.hero-buttons {
+.fare-finder-vehicles input:focus-visible + span,
+.fare-finder-destination select:focus-visible {
+  outline: 2px solid var(--gold-light);
+  outline-offset: -2px;
+}
+
+.fare-finder-result {
   display: flex;
-  gap: 13px;
-  margin-top: 37px;
+  align-items: baseline;
+  gap: 16px;
+  margin: 0;
+  padding: 14px 22px;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.fare-finder-result strong {
+  min-width: 1.5em;
+  font-family: var(--serif);
+  font-size: 44px;
+  font-weight: 400;
+  line-height: 1;
+}
+
+.fare-finder-result > span {
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 14px;
+}
+
+.fare-finder .button {
+  height: 100%;
+  min-height: 68px;
+  gap: 18px;
+  box-shadow: none;
+}
+
+.fare-finder .button:hover {
+  transform: none;
+}
+
+.fare {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Hidden only while the live fare is on its way; shown regardless after 3s. */
+.fare-pending {
+  animation: fare-reveal 3s step-end;
+}
+
+@keyframes fare-reveal {
+  from { visibility: hidden; }
+  to { visibility: visible; }
 }
 
 .button {
@@ -2262,14 +2394,6 @@ html[dir="rtl"] a[href^="tel:"] {
   margin-bottom: 18px;
 }
 
-.route-slider-hint {
-  color: var(--muted);
-  font-size: 9px;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-}
-
 .route-slider-controls {
   display: flex;
   gap: 8px;
@@ -2713,9 +2837,6 @@ html[dir="rtl"] a[href^="tel:"] {
   line-height: 1;
 }
 
-.review-card footer .review-meta time {
-  margin-top: 0;
-}
 
 @media (prefers-reduced-motion: reduce) {
   .review-marquee {
@@ -3601,7 +3722,7 @@ footer {
 
 .hero h1.reveal { animation-delay: 0.12s; }
 .hero-subtitle.reveal { animation-delay: 0.22s; }
-.hero-buttons.reveal { animation-delay: 0.32s; }
+.fare-finder.reveal { animation-delay: 0.32s; }
 .hero-proof.reveal { animation-delay: 0.45s; }
 
 @keyframes reveal-up {
@@ -3712,8 +3833,8 @@ footer {
     height: 78px;
   }
 
-  .header-cta,
-  .lang-dropdown {
+  .lang-dropdown,
+  .header-cta .icon {
     display: none;
   }
 
@@ -3960,10 +4081,50 @@ footer {
     font-size: 8px;
   }
 
-  .hero-buttons {
-    align-items: stretch;
-    flex-direction: column;
-    margin-top: 30px;
+  .fare-finder {
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: 26px;
+  }
+
+  .fare-finder-vehicles {
+    border-inline-start: 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+  }
+
+  .fare-finder-vehicles label {
+    flex: 1;
+  }
+
+  .fare-finder-vehicles label > span {
+    width: 100%;
+    min-height: 48px;
+    flex-direction: row;
+    gap: 10px;
+  }
+
+  /* The logo already spells the name; the room goes to the booking button. */
+  .site-header:has(.header-cta):has(.brand-logo) .brand-copy {
+    display: none;
+  }
+
+  .header-cta {
+    padding: 0 14px;
+    letter-spacing: 0.06em;
+    white-space: nowrap;
+  }
+
+  .booking-steps {
+    flex-wrap: nowrap;
+  }
+
+  /* Three labels never fit a phone in the longer languages: name the step the
+     guest is on, keep the others as numbers. */
+  .booking-step:not(.active) .booking-step-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
   }
 
   .button {
@@ -4310,18 +4471,9 @@ footer {
     font-size: 11px;
   }
 
-  .campaign-badge,
   .button,
   .text-link {
     font-size: 12px;
-  }
-
-  .campaign-badge {
-    max-width: 100%;
-    flex-wrap: wrap;
-    row-gap: 4px;
-    letter-spacing: 0.08em;
-    line-height: 1.5;
   }
 
   .hero-copy {
@@ -4392,7 +4544,6 @@ footer {
   }
 
   .fleet-carousel-caption,
-  .route-slider-hint,
   .review-card-top > span:last-child,
   .trusted-by > span {
     font-size: 11px;
@@ -4475,7 +4626,8 @@ footer {
 /* ─── PREMIUM UPGRADES ──────────────────────────────────────── */
 
 /* 1. Hero scroll indicator — was permanently display:none */
-@media (min-width: 768px) {
+/* Above 1200px the rating sits in this corner. */
+@media (min-width: 768px) and (max-width: 1200px) {
   .hero-scroll {
     display: flex;
   }
@@ -4751,4 +4903,9 @@ section[id],
   .pricing-card-highlight {
     transform: scale(1);
   }
+}
+
+/* En dar telefonlarda logo, dil ve menü yan yana ancak sığar; rezervasyon düğmesi hero'da durur. */
+@media (max-width: 359px) {
+  .site-header .header-cta { display: none; }
 }

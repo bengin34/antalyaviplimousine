@@ -13,7 +13,7 @@ export const ko: TransferLandingCopy = {
   heroHeading: (name) => `안탈리아 공항 → ${name} 프라이빗 차량 이동`,
   heroCta: "차량 예약하기",
   heroTrust: [
-    "최대 7인",
+    "최대 6인",
     "선결제 없음",
     "요금은 기사에게 직접 결제",
     "총액 고정, 숨은 요금 없음",

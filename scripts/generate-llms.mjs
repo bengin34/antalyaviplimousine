@@ -51,7 +51,7 @@ const pricing = [
   "",
   "One-way private transfers from Antalya Airport (AYT). Prices are fixed per vehicle in EUR, not per person.",
   "",
-  "| Destination | Distance | Duration | Mercedes Vito (up to 7 passengers) | Mercedes Sprinter (up to 13 passengers) |",
+  "| Destination | Distance | Duration | Mercedes Vito (up to 6 passengers) | Mercedes Sprinter (up to 12 passengers) |",
   "|---|---|---|---|---|",
   ...priceRows,
   "",

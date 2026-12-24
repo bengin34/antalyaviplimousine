@@ -12,7 +12,7 @@ describe('AdminTabs', () => {
 
     fireEvent.click(screen.getByRole('tab', { name: 'Transferler' }))
     fireEvent.click(screen.getByRole('tab', { name: 'Kâr/Zarar' }))
-    fireEvent.click(screen.getByRole('tab', { name: '📱 Şoför' }))
+    fireEvent.click(screen.getByRole('tab', { name: 'Şoför' }))
 
     expect(navigate.mock.calls).toEqual([
       ['#timeline'],
@@ -32,7 +32,7 @@ describe('AdminTabs', () => {
 
   test('hides the inbox badge when nothing is waiting', () => {
     render(<AdminTabs active="timeline" navigate={vi.fn()} inboxCount={0} />)
-    expect(screen.getByRole('tab', { name: '🆕 Yeni' }).textContent).toBe('🆕 Yeni')
+    expect(screen.getByRole('tab', { name: 'Yeni' }).textContent).toBe('Yeni')
   })
 
   test('no longer renders removed past/future/cancelled tabs', () => {

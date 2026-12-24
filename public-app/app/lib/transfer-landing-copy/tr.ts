@@ -9,7 +9,7 @@ export const tr: TransferLandingCopy = {
   heroHeading: (name) => `Antalya Havalimanı → ${name} özel transfer`,
   heroCta: "Transferinizi ayırtın",
   heroTrust: [
-    "7 kişiye kadar",
+    "6 kişiye kadar",
     "Ön ödeme gerekmez",
     "Ödeme doğrudan şoföre",
     "Sabit toplam fiyat, gizli ücret yok",

@@ -295,6 +295,11 @@ export function dailyRateFor(vehicle: string, overrides?: LivePriceOverrides) {
   return ultraLuxOf(vehicle)?.dailyRateEur ?? overrides?.dailyRates?.[vehicle as VipVehicle] ?? DAILY_CHAUFFEUR_RATE_EUR;
 }
 
+/** A region's airport fare: the admin's live price, else the catalogue's. */
+export function routeFare(slug: keyof typeof routeCatalog, vehicle: VipVehicle, overrides?: LivePriceOverrides | null) {
+  return overrides?.routePrices?.[`${slug}:${vehicle}`] ?? routeCatalog[slug].prices[vehicle];
+}
+
 export function quoteFor(
   values: Pick<PublicBookingValues, "destination" | "hotelRegion" | "hotelName" | "vehicle" | "tripType" | "travelDate" | "serviceEndDate" | "pickup">,
   overrides?: LivePriceOverrides,
@@ -315,8 +320,7 @@ export function quoteFor(
   if (!route) return { price: 0, originalPrice: 0 };
   // Ultra Lux is daily-hire only; the schema rejects it on a transfer.
   const vehicle = values.vehicle as VipVehicle;
-  const liveUnitPrice = overrides?.routePrices?.[`${slug}:${vehicle}`];
-  const effectiveUnitPrice = liveUnitPrice ?? route.prices[vehicle];
+  const effectiveUnitPrice = routeFare(slug as keyof typeof routeCatalog, vehicle, overrides);
   // Floor both the live price and the struck-through "was" price by the hotel's
   // own distance band. Applies to both directions: `slug` resolves whether the
   // guest arrives at (destination = region) or leaves (destination = "airport",

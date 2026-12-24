@@ -238,3 +238,10 @@ test('the guest phone reaches the driver in dialable form', () => {
   expect(buildDriverTransferMessage({ ...hotelToHotel, customer_phone: '' }))
     .toContain('📞 Telefon: —')
 })
+
+test('a daily hire tells the driver the route is open instead of a blank destination', () => {
+  const message = buildDriverTransferMessage({ ...roundTrip, trip_type: 'daily_chauffeur', pickup_location: 'hotel', dropoff_location: null })
+
+  expect(message).toContain('🛣️ Güzergah: Otel → Esnek güzergâh')
+  expect(message).not.toContain('Varış:')
+})

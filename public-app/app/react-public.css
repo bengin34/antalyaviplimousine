@@ -88,15 +88,10 @@
   gap: 8px;
   max-width: 100%;
   margin: 0;
-  padding: 7px 14px 7px 11px;
-  border: 1px solid rgba(212, 175, 55, .3);
-  border-left: 3px solid rgba(212, 175, 55, .6);
-  border-radius: 999px;
-  background: linear-gradient(90deg, rgba(212, 175, 55, .14), rgba(212, 175, 55, .04));
-  color: rgba(240, 226, 190, .92);
-  font-size: .78rem;
-  line-height: 1.35;
-  transition: border-color .2s ease, background .2s ease, color .2s ease;
+  padding: 12px 20px;
+  color: rgba(255, 255, 255, .78);
+  font-size: .85rem;
+  line-height: 1.45;
 }
 .hotel-region-hint::before {
   content: "";
@@ -109,10 +104,7 @@
     center / 12px no-repeat;
 }
 .hotel-region-hint.is-matched {
-  border-color: rgba(212, 175, 55, .6);
-  border-left-color: var(--gold, #d4af37);
-  background: linear-gradient(90deg, rgba(212, 175, 55, .28), rgba(212, 175, 55, .1));
-  color: #f4e6bd;
+  color: var(--gold-light);
   font-weight: 600;
 }
 .hotel-region-hint.is-matched::before {
@@ -328,7 +320,6 @@
 .hero-payment-trust li::before { content: "✓"; margin-right: 8px; color: var(--gold-light); }
 .localized-trust { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px 28px; max-width: 900px; margin: 34px 0 0; padding: 0; list-style: none; color: rgba(255,255,255,.86); }
 .localized-trust li::before, .localized-price-trust li::before { content: "✓"; margin-right: 9px; color: var(--gold-light); }
-.localized-campaign { display: inline-block; margin: 28px 0 0; padding: 10px 14px; border: 1px solid rgba(224,198,141,.45); color: var(--gold-light); font-size: 11px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; }
 .localized-stats { display: flex; flex-wrap: wrap; gap: 40px; margin-top: 45px; }
 .localized-stats strong, .localized-stats span { display: block; }
 .localized-stats span { color: rgba(255,255,255,.65); }
