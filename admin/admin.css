@@ -2104,3 +2104,42 @@ button:focus-visible, a:focus-visible, .card:focus-visible, summary:focus-visibl
   color: #06121f;
 }
 .cost-banner.ok .btn-sm { background: transparent; border: 1px solid var(--border); color: var(--text-muted); }
+
+/* Şifresiz şoför sayfası (#seyahatler) ve admin'deki link paneli */
+.trips-page { padding: 16px 16px 40px; font-size: 17px; line-height: 1.45; }
+.trips-page h1 { font-size: 26px; font-weight: 700; line-height: 1.2; }
+.trips-page h2 { font-size: 18px; font-weight: 700; margin: 28px 0 10px; }
+.trips-page ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.trips-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+.trips-page button, .trip-actions a, .driver-link-panel button, .driver-link-panel a {
+  min-height: 48px; padding: 0 14px; display: inline-flex; align-items: center; justify-content: center;
+  border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface-elevated);
+  color: var(--text); font: inherit; font-weight: 600; text-decoration: none; cursor: pointer;
+}
+.trips-page button:disabled, .driver-link-panel button:disabled { opacity: 0.6; cursor: default; }
+.trips-page :focus-visible, .driver-link-panel :focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+.trips-filter { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.trips-filter [aria-pressed='true'] { background: var(--blue-bg); border-color: var(--blue); }
+.trips-problem { background: var(--orange-bg); color: var(--orange); padding: 12px 14px; border-radius: var(--radius-sm); margin-bottom: 12px; }
+.trips-synced { color: var(--text-muted); font-size: 14px; margin-top: 24px; text-align: center; }
+.trip { background: var(--surface); border: 1px solid var(--border-soft); border-radius: var(--radius); padding: 16px; }
+.trip-done { opacity: 0.65; }
+.trip-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 12px; }
+.trip-time { font-size: 30px; line-height: 1; font-variant-numeric: tabular-nums; }
+.trip-tags { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; }
+.trip-tags span { font-size: 14px; font-weight: 600; padding: 3px 9px; border-radius: 8px; background: var(--grey-bg); }
+.trip-tags [data-new] { background: var(--green-bg); color: var(--green); }
+.trip-route { display: grid; grid-template-columns: auto 1fr; gap: 8px 14px; margin: 0; }
+.trip-route dt { color: var(--text-muted); font-size: 15px; line-height: 1.6; }
+.trip-route dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
+.trip-route small { display: block; font-size: 15px; font-weight: 400; color: var(--text-muted); }
+.trip-cash { margin: 14px 0; font-weight: 700; color: var(--orange); }
+.trip-actions { display: flex; gap: 8px; }
+.trip-actions a { flex: 1; padding: 0 8px; }
+.trip-actions a:first-child { background: var(--green-bg); border-color: var(--green); color: var(--green); }
+.driver-link-panel { background: var(--surface); border: 1px solid var(--border-soft); border-radius: var(--radius); padding: 16px; margin-bottom: 16px; }
+.driver-link-panel h2 { font-size: 17px; font-weight: 700; }
+.driver-link-panel p { color: var(--text-muted); margin: 6px 0 14px; }
+.driver-link-panel .driver-link-error { color: var(--red); }
+.driver-link-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.driver-link-actions > * { flex: 1 1 160px; }

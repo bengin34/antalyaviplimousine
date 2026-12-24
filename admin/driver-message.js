@@ -83,14 +83,14 @@ function legStartTime(card) {
     : booking.pickup_time) ?? '')
 }
 
-function pickupDisplay(booking, isReturn = false) {
+export function pickupDisplay(booking, isReturn = false) {
   const loc = isReturn ? booking.dropoff_location : booking.pickup_location
   const addr = isReturn ? booking.dropoff_address : booking.pickup_address
   const hotels = bookingHotelEnds(booking)
   return locationDisplay(loc, addr, isReturn ? hotels.dropoffHotel : hotels.pickupHotel)
 }
 
-function dropoffDisplay(booking, isReturn = false) {
+export function dropoffDisplay(booking, isReturn = false) {
   const loc = isReturn ? booking.pickup_location : booking.dropoff_location
   const addr = isReturn ? booking.pickup_address : booking.dropoff_address
   const hotels = bookingHotelEnds(booking)
