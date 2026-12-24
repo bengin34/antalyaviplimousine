@@ -348,6 +348,7 @@ export function BookingForm({
 
   useEffect(() => {
     if (!selection) return;
+    let cancelled = false;
     setValue("destination", selection.route, { shouldValidate: true });
     setValue("vehicle", selection.vehicle, { shouldValidate: true });
     const { hotel } = selection;
@@ -355,13 +356,14 @@ export function BookingForm({
       setValue("hotelName", hotel.name);
       setValue("hotelRegion", hotel.region);
       // The quote floors by the hotel's own distance, which this data holds.
-      void preloadHotelData().then(() => setHotelMatch(hotel));
+      void preloadHotelData().then(() => { if (!cancelled) setHotelMatch(hotel); });
     }
     // Step 1, not 2: the hotel name is asked there and the booking needs it.
     setStep(1);
     if (scrollOnSelect) {
       document.querySelector("#booking")?.scrollIntoView({ behavior: "smooth" });
     }
+    return () => { cancelled = true; };
   }, [scrollOnSelect, selection, setValue]);
 
   useEffect(() => {
