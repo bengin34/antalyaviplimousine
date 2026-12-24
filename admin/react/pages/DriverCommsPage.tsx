@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Topbar } from '../components/AdminChrome'
+import { DriverLinkPanel } from '../components/DriverLinkPanel'
 import { fmtDetailDate, fmtTime, offsetISO } from '../lib/format'
 import { supabase } from '../lib/supabase'
 import type { Booking, Navigate } from '../types'
@@ -60,6 +61,7 @@ export default function DriverCommsPage({ navigate }: { navigate: Navigate }) {
     <Topbar navigate={navigate} title="Şoför İletişimi" back="#timeline" />
 
     <div className="driver-comms-page">
+      <DriverLinkPanel />
       <div className="driver-comms-controls">
         <label className="driver-date-label">
           <span>Tarih</span>
