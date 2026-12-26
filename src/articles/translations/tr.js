@@ -2528,15 +2528,15 @@ export const articles = {
   },
   "ramadan-bayram-antalya": {
     "slug": "ramazan-ve-bayramda-antalya",
-    "title": "Ramazan ve Bayramda Antalya: Tatil ve Transfer Planlama Rehberi",
-    "heading": "Ramazan ve bayramda Antalya'ya seyahat",
-    "description": "Ramazan ve bayram tatillerinde Antalya: restoranlar, iftar akşamları, bayram yollarındaki yoğunluk, oteller ve havalimanı transferinizi nasıl planlamalısınız.",
+    "title": "2027 Ramazan ve Bayramda Antalya: Tarihler ve Transfer Rehberi",
+    "heading": "2027'de Ramazan ve bayramda Antalya",
+    "description": "2027'de Ramazan 8 Şubat'ta başlıyor; bayramlar 9-11 Mart ve 16-19 Mayıs. Antalya'da neler değişir, havalimanı transferi nasıl planlanır?",
     "excerpt": "Tatil bölgelerinde Ramazan'da gündelik hayat pek değişmez. Asıl planlama gerektiren, ardından gelen bayram tatilleri - nelere hazırlıklı olmalı?",
     "readingMinutes": 5,
     "blocks": [
       {
         "type": "p",
-        "text": "Ramazan ve iki bayram her yıl yaklaşık 11 gün öne kayar. Önümüzdeki sezonlarda kış sonuna ve ilkbahara denk geliyor: Ramazan ve Ramazan Bayramı şubat-mart civarına, Kurban Bayramı ise mayıs civarına. Kesin tarihler için resmî takvime bakın. Kıyıda tatil yapacaklar için oruç ayı pek bir şey değiştirmez; asıl plan yapılması gereken bayram tatilleridir."
+        "text": "Diyanet takvimine göre 2027'de Ramazan 8 Şubat'ta başlıyor, Ramazan Bayramı 9-11 Mart, Kurban Bayramı ise 16-19 Mayıs tarihlerinde. Kıyıda tatil yapacaklar için oruç ayı pek bir şey değiştirmez; asıl plan yapılması gereken bayram tatilleridir."
       },
       {
         "type": "h2",
@@ -2603,8 +2603,8 @@ export const articles = {
         "Evet. Pek çok aile bayramda seyahat ettiğinden oteller, uçuşlar ve yollar her zamankinden yoğundur; özellikle ilk ve son günlerde."
       ],
       [
-        "Gelecek yıl Ramazan ve bayramlar ne zaman?",
-        "Tarihler her yıl yaklaşık 11 gün öne kayar. Önümüzdeki sezonlarda Ramazan ve Ramazan Bayramı şubat-mart civarına, Kurban Bayramı ise mayıs civarına denk geliyor; kesin tarihler için resmî takvime bakın."
+        "2027'de Ramazan ve bayramlar ne zaman?",
+        "Ramazan 8 Şubat 2027'de başlıyor. Ramazan Bayramı 9-11 Mart, Kurban Bayramı 16-19 Mayıs 2027 (Diyanet takvimi)."
       ],
       [
         "Bayramda transfer fiyatları artıyor mu?",

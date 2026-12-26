@@ -2528,15 +2528,15 @@ export const articles = {
   },
   "ramadan-bayram-antalya": {
     "slug": "ramadan-i-bajram-w-antalyi",
-    "title": "Ramadan i bajram w Antalyi: co warto wiedzieć przed wyjazdem",
-    "heading": "Podróż do Antalyi w czasie ramadanu i bajramu",
-    "description": "Co zmienia się w Antalyi w czasie ramadanu i świąt bajramu: restauracje, wieczory iftaru, zatłoczone drogi, hotele i jak zaplanować transfer z lotniska.",
+    "title": "Ramadan i bajram w Antalyi 2027: daty i co warto wiedzieć",
+    "heading": "Antalya w czasie ramadanu i bajramu 2027",
+    "description": "Ramadan 2027 zaczyna się 8 lutego, święta bajramu to 9-11 marca i 16-19 maja. Co zmienia się w Antalyi i jak zaplanować transfer z lotniska.",
     "excerpt": "W kurortach ramadan niewiele zmienia w codziennym życiu. Święta, które po nim następują, to już inna historia - czego się spodziewać i jak je zaplanować.",
     "readingMinutes": 5,
     "blocks": [
       {
         "type": "p",
-        "text": "Ramadan i dwa święta bajramu przesuwają się w kalendarzu - co roku o około 11 dni wcześniej. W najbliższych sezonach przypadają na późną zimę i wiosnę: ramadan i Święto Przerwania Postu (Ramazan Bayramı) około lutego i marca, a Święto Ofiarowania (Kurban Bayramı) około maja. Dokładne daty sprawdź w oficjalnym kalendarzu. Dla turystów sam miesiąc postu niewiele zmienia na wybrzeżu; to święta wymagają planowania."
+        "text": "W 2027 roku ramadan zaczyna się 8 lutego, Święto Przerwania Postu (Ramazan Bayramı) trwa od 9 do 11 marca, a Święto Ofiarowania (Kurban Bayramı) od 16 do 19 maja - według kalendarza tureckiego Urzędu ds. Religii (Diyanet). Dla turystów sam miesiąc postu niewiele zmienia na wybrzeżu; to święta wymagają planowania."
       },
       {
         "type": "h2",
@@ -2603,8 +2603,8 @@ export const articles = {
         "Tak. Wiele tureckich rodzin podróżuje w święta, więc hotele, loty i drogi są bardziej zatłoczone niż zwykle, zwłaszcza w pierwszy i ostatni dzień."
       ],
       [
-        "Kiedy wypadają ramadan i bajram w przyszłym roku?",
-        "Daty przesuwają się co roku o około 11 dni wcześniej. W najbliższych sezonach ramadan i Święto Przerwania Postu przypadają około lutego-marca, a Święto Ofiarowania około maja; dokładne daty sprawdź w oficjalnym kalendarzu."
+        "Kiedy wypadają ramadan i bajram w 2027 roku?",
+        "Ramadan zaczyna się 8 lutego 2027. Święto Przerwania Postu to 9-11 marca, a Święto Ofiarowania 16-19 maja 2027 (kalendarz Diyanet)."
       ],
       [
         "Czy ceny transferów rosną w czasie bajramu?",

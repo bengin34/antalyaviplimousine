@@ -2238,15 +2238,15 @@ export const articles = {
   },
   "ramadan-bayram-antalya": {
     "slug": "ramadan-et-aid-a-antalya",
-    "title": "Ramadan et Aïd à Antalya : ce que les voyageurs doivent savoir",
-    "heading": "Voyager à Antalya pendant le Ramadan et l'Aïd",
-    "description": "Ce qui change à Antalya pendant le Ramadan et les fêtes de l'Aïd : restaurants, soirées d'iftar, routes chargées, hôtels et comment organiser votre transfert aéroport.",
+    "title": "Ramadan et Aïd à Antalya en 2027 : dates et conseils",
+    "heading": "Antalya pendant le Ramadan et l'Aïd 2027",
+    "description": "Le Ramadan 2027 commence le 8 février ; l'Aïd a lieu du 9 au 11 mars et du 16 au 19 mai. Ce qui change à Antalya et comment prévoir votre transfert.",
     "excerpt": "Dans les stations balnéaires, la vie quotidienne change à peine pendant le Ramadan. Les fêtes qui suivent sont une autre histoire - voici à quoi vous attendre et comment vous organiser.",
     "readingMinutes": 5,
     "blocks": [
       {
         "type": "p",
-        "text": "Le Ramadan et les deux fêtes de l'Aïd se déplacent dans le calendrier, d'environ 11 jours plus tôt chaque année. Au cours des prochaines saisons, ils tombent en fin d'hiver et au printemps : le Ramadan et l'Aïd el-Fitr (Ramazan Bayramı) vers février et mars, l'Aïd el-Kebir (Kurban Bayramı) vers mai. Consultez le calendrier officiel pour les dates exactes. Pour les visiteurs, le mois de jeûne lui-même change peu de choses sur la côte ; ce sont les fêtes qu'il faut anticiper."
+        "text": "En 2027, le Ramadan commence le 8 février, l'Aïd el-Fitr (Ramazan Bayramı) a lieu du 9 au 11 mars et l'Aïd el-Kebir (Kurban Bayramı) du 16 au 19 mai, selon le calendrier de la Direction des affaires religieuses de Turquie (Diyanet). Pour les visiteurs, le mois de jeûne lui-même change peu de choses sur la côte ; ce sont les fêtes qu'il faut anticiper."
       },
       {
         "type": "h2",
@@ -2313,8 +2313,8 @@ export const articles = {
         "Oui. De nombreuses familles turques voyagent pendant l'Aïd : hôtels, vols et routes sont plus chargés que d'habitude, surtout le premier et le dernier jour."
       ],
       [
-        "Quand tombent le Ramadan et l'Aïd l'an prochain ?",
-        "Les dates avancent d'environ 11 jours chaque année. Au cours des prochaines saisons, le Ramadan et l'Aïd el-Fitr tombent vers février-mars et l'Aïd el-Kebir vers mai ; consultez le calendrier officiel pour les dates exactes."
+        "Quand tombent le Ramadan et l'Aïd en 2027 ?",
+        "Le Ramadan commence le 8 février 2027. L'Aïd el-Fitr a lieu du 9 au 11 mars et l'Aïd el-Kebir du 16 au 19 mai 2027 (calendrier Diyanet)."
       ],
       [
         "Les prix des transferts augmentent-ils pendant l'Aïd ?",

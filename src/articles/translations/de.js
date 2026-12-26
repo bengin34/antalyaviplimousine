@@ -2554,15 +2554,15 @@ export const articles = {
   },
   "ramadan-bayram-antalya": {
     "slug": "ramadan-und-zuckerfest-in-antalya",
-    "title": "Ramadan, Zuckerfest und Opferfest in Antalya: Was Urlauber wissen sollten",
-    "heading": "Urlaub in Antalya während Ramadan und Zuckerfest",
-    "description": "Was sich in Antalya während Ramadan, Zuckerfest und Opferfest ändert: Restaurants, Iftar-Abende, volle Straßen an den Feiertagen, Hotels und wie Sie Ihren Flughafentransfer planen.",
+    "title": "Ramadan, Zuckerfest und Opferfest in Antalya 2027: Termine",
+    "heading": "Antalya während Ramadan und Zuckerfest 2027",
+    "description": "Ramadan 2027 beginnt am 8. Februar, Zuckerfest ist vom 9.-11. März, Opferfest vom 16.-19. Mai. Was sich in Antalya ändert und wie Sie den Transfer planen.",
     "excerpt": "In den Urlaubsorten ändert sich der Alltag im Ramadan kaum. Die Feiertage danach sind eine andere Geschichte - was Sie erwartet und wie Sie Ihre Reise darauf abstimmen.",
     "readingMinutes": 5,
     "blocks": [
       {
         "type": "p",
-        "text": "Der Ramadan und die beiden großen Feste wandern durch den Kalender, jedes Jahr etwa 11 Tage früher. In den kommenden Saisons fallen sie in den späten Winter und den Frühling: Ramadan und Zuckerfest (Ramazan Bayramı) etwa in den Februar und März, das Opferfest (Kurban Bayramı) etwa in den Mai. Die genauen Daten entnehmen Sie bitte dem offiziellen Kalender. Für Urlauber ändert der Fastenmonat an der Küste wenig - planen sollten Sie vor allem die Feiertage."
+        "text": "2027 beginnt der Ramadan am 8. Februar, das Zuckerfest (Ramazan Bayramı) dauert vom 9. bis 11. März und das Opferfest (Kurban Bayramı) vom 16. bis 19. Mai - so der Kalender der türkischen Religionsbehörde Diyanet. Für Urlauber ändert der Fastenmonat an der Küste wenig - planen sollten Sie vor allem die Feiertage."
       },
       {
         "type": "h2",
@@ -2629,8 +2629,8 @@ export const articles = {
         "Ja. Viele türkische Familien verreisen an den Festtagen, daher sind Hotels, Flüge und Straßen voller als sonst, besonders am ersten und letzten Tag."
       ],
       [
-        "Wann sind Ramadan und Zuckerfest im nächsten Jahr?",
-        "Die Daten verschieben sich jedes Jahr um etwa 11 Tage nach vorn. In den kommenden Saisons fallen Ramadan und Zuckerfest etwa in den Februar-März, das Opferfest etwa in den Mai; die genauen Daten stehen im offiziellen Kalender."
+        "Wann sind Ramadan und Zuckerfest 2027?",
+        "Der Ramadan beginnt am 8. Februar 2027. Das Zuckerfest ist vom 9. bis 11. März, das Opferfest vom 16. bis 19. Mai 2027 (Diyanet-Kalender)."
       ],
       [
         "Werden Transfers an den Feiertagen teurer?",

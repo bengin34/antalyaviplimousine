@@ -2528,15 +2528,15 @@ export const articles = {
   },
   "ramadan-bayram-antalya": {
     "slug": "ramadan-and-eid-in-antalya",
-    "title": "Ramadan and Eid in Antalya: What Travellers Should Know",
-    "heading": "Travelling to Antalya during Ramadan and Eid",
-    "description": "What changes in Antalya during Ramadan and the Eid holidays: restaurants, iftar evenings, busy holiday roads, hotels and how to plan your airport transfer.",
+    "title": "Ramadan and Eid in Antalya 2027: Dates and What to Expect",
+    "heading": "Antalya during Ramadan and Eid 2027",
+    "description": "Ramadan 2027 starts on 8 February; the Eid holidays are 9-11 March and 16-19 May. What changes in Antalya, and how to plan your airport transfer.",
     "excerpt": "In the resorts, daily life hardly changes during Ramadan. The holidays that follow are another story - here is what to expect and how to plan around them.",
     "readingMinutes": 5,
     "blocks": [
       {
         "type": "p",
-        "text": "Ramadan and the two Eid holidays move through the calendar, about 11 days earlier every year. In the coming seasons they fall in late winter and spring: Ramadan and the Ramadan Feast (Ramazan Bayramı) around February and March, and the Feast of Sacrifice (Kurban Bayramı) around May. Check the official calendar for exact dates. For visitors, the fasting month itself changes little on the coast; the holidays are what you need to plan for."
+        "text": "In 2027, Ramadan begins on 8 February, the Ramadan Feast (Ramazan Bayramı) runs from 9 to 11 March and the Feast of Sacrifice (Kurban Bayramı) from 16 to 19 May, according to the calendar of Türkiye's Directorate of Religious Affairs (Diyanet). For visitors, the fasting month itself changes little on the coast; the holidays are what you need to plan for."
       },
       {
         "type": "h2",
@@ -2603,8 +2603,8 @@ export const articles = {
         "Yes. Many Turkish families travel during Eid, so hotels, flights and roads are busier than usual, especially on the first and last days."
       ],
       [
-        "When are Ramadan and Eid next year?",
-        "The dates move about 11 days earlier each year. In the coming seasons Ramadan and the Ramadan Feast fall around February-March and the Feast of Sacrifice around May; check the official calendar for exact dates."
+        "When are Ramadan and Eid in 2027?",
+        "Ramadan begins on 8 February 2027. The Ramadan Feast is 9-11 March and the Feast of Sacrifice 16-19 May 2027 (Diyanet calendar)."
       ],
       [
         "Do transfer prices go up during Eid?",
