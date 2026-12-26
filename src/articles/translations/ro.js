@@ -3089,10 +3089,6 @@ export const articles = {
       [
         "Poate o mașină privată să intre în incintă?",
         "Parcarea cere un permis de acces auto din sistemul oficial de la vapp.cop31.tr. Fără permis, mașina te lasă unde permite securitatea și așteaptă în apropiere."
-      ],
-      [
-        "Cât costă un șofer privat pentru COP31?",
-        "Pachetul nostru COP31 are un tarif pe zi: de la 300 € pentru un Mercedes Vito, de la 400 € pentru un Sprinter, combustibil inclus, până la 10 ore pe zi (fiecare oră în plus: tariful zilnic ÷ 10), până la 100 km pe zi (fiecare km în plus: 5 €), cu plata în mașină."
       ]
     ]
   },

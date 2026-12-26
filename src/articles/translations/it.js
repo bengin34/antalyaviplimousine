@@ -3089,10 +3089,6 @@ export const articles = {
       [
         "Un'auto privata può entrare nella sede?",
         "Per parcheggiare serve un pass di accesso veicoli dal sistema ufficiale su vapp.cop31.tr. Senza pass, l'auto ti lascia dove lo consente la sicurezza e aspetta nei dintorni."
-      ],
-      [
-        "Quanto costa un autista privato per la COP31?",
-        "Il nostro pacchetto COP31 è una tariffa giornaliera: da 300 € per un Mercedes Vito, da 400 € per uno Sprinter, carburante incluso, fino a 10 ore al giorno (ogni ora extra: tariffa giornaliera ÷ 10), fino a 100 km al giorno (ogni km extra: 5 €), pagamento a bordo."
       ]
     ]
   },

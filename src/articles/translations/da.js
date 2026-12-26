@@ -3089,10 +3089,6 @@ export const articles = {
       [
         "Må en privat bil køre ind på området?",
         "Parkering kræver en køretøjstilladelse fra det officielle system på vapp.cop31.tr. Uden tilladelse sætter bilen dig af, hvor sikkerheden tillader det, og venter i nærheden."
-      ],
-      [
-        "Hvad koster en privat chauffør til COP31?",
-        "Vores COP31-pakke har en dagspris: fra 300 € for en Mercedes Vito, fra 400 € for en Sprinter, brændstof inkluderet, op til 10 timer pr. dag (hver ekstra time: dagspris ÷ 10), op til 100 km pr. dag (hver ekstra km: 5 €), betaling i bilen."
       ]
     ]
   },

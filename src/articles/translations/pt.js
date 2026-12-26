@@ -3089,10 +3089,6 @@ export const articles = {
       [
         "Um carro privado pode entrar no recinto?",
         "Para estacionar é preciso um passe de acesso de veículos do sistema oficial em vapp.cop31.tr. Sem ele, o carro deixa-o onde a segurança permite e espera por perto."
-      ],
-      [
-        "Quanto custa um motorista privado para a COP31?",
-        "O nosso pacote COP31 é uma tarifa diária: desde 300 € numa Mercedes Vito, desde 400 € numa Sprinter, combustível incluído, até 10 horas por dia (cada hora extra: tarifa diária ÷ 10), até 100 km por dia (cada km extra: 5 €), pago no veículo."
       ]
     ]
   },

@@ -3379,10 +3379,6 @@ export const articles = {
       [
         "Czy prywatny samochód może wjechać na teren obrad?",
         "Parkowanie wymaga przepustki dla pojazdu z oficjalnego systemu na vapp.cop31.tr. Bez niej samochód wysadza cię tam, gdzie pozwala ochrona, i czeka w pobliżu."
-      ],
-      [
-        "Ile kosztuje prywatny kierowca na COP31?",
-        "Nasz pakiet COP31 to stawka dzienna: od 300 € za Mercedesa Vito, od 400 € za Sprintera, paliwo w cenie, do 10 godzin dziennie (każda dodatkowa godzina: stawka dzienna ÷ 10), do 100 km dziennie (każdy dodatkowy km: 5 €), płatność w samochodzie."
       ]
     ]
   },

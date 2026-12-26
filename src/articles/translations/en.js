@@ -3379,10 +3379,6 @@ export const articles = {
       [
         "Can a private car drive into the venue?",
         "Parking needs a vehicle access pass from the official system at vapp.cop31.tr. Without one, a car drops you where security allows and waits nearby."
-      ],
-      [
-        "How much is a private chauffeur for COP31?",
-        "Our COP31 package is a day rate: from €300 for a Mercedes Vito, from €400 for a Sprinter, fuel included, up to 10 hours a day (each extra hour: day rate ÷ 10), up to 100 km a day (each extra km: €5), paid in the vehicle."
       ]
     ]
   },
