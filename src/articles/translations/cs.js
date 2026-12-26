@@ -2247,15 +2247,15 @@ export const articles = {
   },
   "ramadan-bayram-antalya": {
     "slug": "ramadan-a-bajram-v-antalyi",
-    "title": "Ramadán a bajram v Antalyi: co by měli cestovatelé vědět",
-    "heading": "Cesta do Antalye během ramadánu a bajramu",
-    "description": "Co se v Antalyi mění během ramadánu a svátků bajram: restaurace, večery s iftarem, plné silnice o svátcích, hotely a jak naplánovat transfer z letiště.",
+    "title": "Ramadán a bajram v Antalyi 2027: termíny a co čekat",
+    "heading": "Antalya během ramadánu a bajramu 2027",
+    "description": "Ramadán 2027 začíná 8. února, svátky bajram jsou 9.-11. března a 16.-19. května. Co se v Antalyi mění a jak naplánovat transfer z letiště.",
     "excerpt": "V letoviscích se běžný život během ramadánu téměř nemění. Svátky, které po něm následují, jsou jiná kapitola - co čekat a jak je zohlednit v plánech.",
     "readingMinutes": 5,
     "blocks": [
       {
         "type": "p",
-        "text": "Ramadán a dva svátky bajram se v kalendáři posouvají, každý rok asi o 11 dní dříve. V nejbližších sezonách připadnou na konec zimy a jaro: ramadán a svátek konce ramadánu (Ramazan Bayramı) zhruba na únor a březen, Svátek oběti (Kurban Bayramı) zhruba na květen. Přesná data si ověřte v oficiálním kalendáři. Pro návštěvníky se na pobřeží během samotného postního měsíce mění jen málo - plánovat je potřeba hlavně kolem svátků."
+        "text": "V roce 2027 začíná ramadán 8. února, svátek konce ramadánu (Ramazan Bayramı) trvá od 9. do 11. března a Svátek oběti (Kurban Bayramı) od 16. do 19. května, podle kalendáře tureckého Úřadu pro náboženské záležitosti (Diyanet). Pro návštěvníky se na pobřeží během samotného postního měsíce mění jen málo - plánovat je potřeba hlavně kolem svátků."
       },
       {
         "type": "h2",
@@ -2322,8 +2322,8 @@ export const articles = {
         "Ano. Mnoho tureckých rodin o bajramu cestuje, takže hotely, lety a silnice jsou vytíženější než obvykle, hlavně první a poslední den."
       ],
       [
-        "Kdy je ramadán a bajram příští rok?",
-        "Data se každý rok posouvají asi o 11 dní dříve. V nejbližších sezonách připadne ramadán a svátek konce ramadánu zhruba na únor-březen a Svátek oběti zhruba na květen, přesná data si ověřte v oficiálním kalendáři."
+        "Kdy je ramadán a bajram v roce 2027?",
+        "Ramadán začíná 8. února 2027. Svátek konce ramadánu je 9.-11. března a Svátek oběti 16.-19. května 2027 (kalendář Diyanet)."
       ],
       [
         "Zdražují se transfery během bajramu?",

@@ -2238,15 +2238,15 @@ export const articles = {
   },
   "ramadan-bayram-antalya": {
     "slug": "ramadan-si-bayram-in-antalya",
-    "title": "Ramadan și Bayram în Antalya: ce trebuie să știi ca turist",
-    "heading": "Călătoria în Antalya în timpul Ramadanului și al Bayramului",
-    "description": "Ce se schimbă în Antalya în Ramadan și în sărbătorile de Bayram: restaurante, serile de iftar, drumuri aglomerate, hoteluri și cum îți planifici transferul de la aeroport.",
+    "title": "Ramadan și Bayram în Antalya 2027: date și ce să știi",
+    "heading": "Antalya în timpul Ramadanului și al Bayramului 2027",
+    "description": "Ramadanul 2027 începe pe 8 februarie, Bayramul este 9-11 martie și 16-19 mai. Ce se schimbă în Antalya și cum îți planifici transferul de la aeroport.",
     "excerpt": "În stațiuni, viața de zi cu zi aproape că nu se schimbă în Ramadan. Sărbătorile care urmează sunt altă poveste - iată la ce să te aștepți și cum să planifici.",
     "readingMinutes": 5,
     "blocks": [
       {
         "type": "p",
-        "text": "Ramadanul și cele două sărbători de Bayram se mută prin calendar, cu aproximativ 11 zile mai devreme în fiecare an. În următoarele sezoane cad la sfârșitul iernii și primăvara: Ramadanul și Bayramul de la sfârșitul lui (Ramazan Bayramı) în jurul lunilor februarie și martie, iar Sărbătoarea Sacrificiului (Kurban Bayramı) în jurul lunii mai. Verifică datele exacte în calendarul oficial. Pentru vizitatori, luna de post în sine schimbă puțin pe coastă; sărbătorile sunt cele pe care trebuie să le iei în calcul."
+        "text": "În 2027, Ramadanul începe pe 8 februarie, Bayramul de la sfârșitul lui (Ramazan Bayramı) ține între 9 și 11 martie, iar Sărbătoarea Sacrificiului (Kurban Bayramı) între 16 și 19 mai, conform calendarului Direcției pentru Afaceri Religioase din Turcia (Diyanet). Pentru vizitatori, luna de post în sine schimbă puțin pe coastă; sărbătorile sunt cele pe care trebuie să le iei în calcul."
       },
       {
         "type": "h2",
@@ -2313,8 +2313,8 @@ export const articles = {
         "Da. Multe familii turce călătoresc de Bayram, așa că hotelurile, zborurile și drumurile sunt mai aglomerate decât de obicei, mai ales în prima și în ultima zi."
       ],
       [
-        "Când sunt Ramadanul și Bayramul anul viitor?",
-        "Datele se mută cu aproximativ 11 zile mai devreme în fiecare an. În următoarele sezoane, Ramadanul și Ramazan Bayramı cad în jurul lunilor februarie-martie, iar Kurban Bayramı în jurul lunii mai; verifică datele exacte în calendarul oficial."
+        "Când sunt Ramadanul și Bayramul în 2027?",
+        "Ramadanul începe pe 8 februarie 2027. Ramazan Bayramı este între 9 și 11 martie, iar Kurban Bayramı între 16 și 19 mai 2027 (calendarul Diyanet)."
       ],
       [
         "Cresc prețurile transferurilor de Bayram?",

@@ -2238,15 +2238,15 @@ export const articles = {
   },
   "ramadan-bayram-antalya": {
     "slug": "ramadan-e-bayram-ad-antalya",
-    "title": "Ramadan e Bayram ad Antalya: cosa devono sapere i viaggiatori",
-    "heading": "Viaggiare ad Antalya durante il Ramadan e le feste",
-    "description": "Cosa cambia ad Antalya durante il Ramadan e le feste di fine Ramadan e del Sacrificio: ristoranti, serate di iftar, strade trafficate, hotel e come organizzare il transfer.",
+    "title": "Ramadan e Bayram ad Antalya 2027: date e cosa sapere",
+    "heading": "Antalya durante il Ramadan e il Bayram 2027",
+    "description": "Il Ramadan 2027 inizia l'8 febbraio; le feste sono il 9-11 marzo e il 16-19 maggio. Cosa cambia ad Antalya e come organizzare il transfer dall'aeroporto.",
     "excerpt": "Nelle località turistiche la vita quotidiana cambia appena durante il Ramadan. Le feste che seguono sono un'altra storia: ecco cosa aspettarsi e come organizzarsi.",
     "readingMinutes": 5,
     "blocks": [
       {
         "type": "p",
-        "text": "Il Ramadan e le due grandi feste islamiche si spostano nel calendario, anticipando di circa 11 giorni ogni anno. Nelle prossime stagioni cadono tra fine inverno e primavera: il Ramadan e la Festa di fine Ramadan (Ramazan Bayramı) verso febbraio e marzo, la Festa del Sacrificio (Kurban Bayramı) verso maggio. Consultate il calendario ufficiale per le date esatte. Per chi viaggia, il mese di digiuno in sé cambia poco sulla costa; sono le feste che vanno pianificate."
+        "text": "Nel 2027 il Ramadan inizia l'8 febbraio, la Festa di fine Ramadan (Ramazan Bayramı) va dal 9 all'11 marzo e la Festa del Sacrificio (Kurban Bayramı) dal 16 al 19 maggio, secondo il calendario della Presidenza degli affari religiosi turca (Diyanet). Per chi viaggia, il mese di digiuno in sé cambia poco sulla costa; sono le feste che vanno pianificate."
       },
       {
         "type": "h2",
@@ -2313,8 +2313,8 @@ export const articles = {
         "Sì. Molte famiglie turche viaggiano durante le feste, quindi hotel, voli e strade sono più affollati del solito, soprattutto il primo e l'ultimo giorno."
       ],
       [
-        "Quando cadono il Ramadan e le feste il prossimo anno?",
-        "Le date si anticipano di circa 11 giorni ogni anno. Nelle prossime stagioni il Ramadan e la Festa di fine Ramadan cadono verso febbraio-marzo e la Festa del Sacrificio verso maggio; consultate il calendario ufficiale per le date esatte."
+        "Quando cadono il Ramadan e le feste nel 2027?",
+        "Il Ramadan inizia l'8 febbraio 2027. La Festa di fine Ramadan è dal 9 all'11 marzo e la Festa del Sacrificio dal 16 al 19 maggio 2027 (calendario Diyanet)."
       ],
       [
         "I prezzi dei transfer aumentano durante il Bayram?",

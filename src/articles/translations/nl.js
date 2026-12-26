@@ -2528,15 +2528,15 @@ export const articles = {
   },
   "ramadan-bayram-antalya": {
     "slug": "ramadan-en-suikerfeest-in-antalya",
-    "title": "Ramadan, Suikerfeest en Offerfeest in Antalya: wat je als reiziger moet weten",
-    "heading": "Naar Antalya tijdens de ramadan en het Suikerfeest",
-    "description": "Wat verandert er in Antalya tijdens de ramadan, het Suikerfeest en het Offerfeest: restaurants, iftaravonden, drukke wegen, hotels en hoe je je luchthaventransfer plant.",
+    "title": "Ramadan, Suikerfeest en Offerfeest in Antalya 2027: de data",
+    "heading": "Naar Antalya tijdens de ramadan en het Suikerfeest 2027",
+    "description": "De ramadan 2027 begint op 8 februari, het Suikerfeest is 9-11 maart, het Offerfeest 16-19 mei. Wat verandert er in Antalya en hoe plan je je transfer?",
     "excerpt": "In de badplaatsen verandert het dagelijks leven tijdens de ramadan nauwelijks. De feestdagen daarna zijn een ander verhaal - dit kun je verwachten en zo plan je eromheen.",
     "readingMinutes": 5,
     "blocks": [
       {
         "type": "p",
-        "text": "De ramadan en de twee grote feesten schuiven door de kalender, elk jaar ongeveer 11 dagen eerder. In de komende seizoenen vallen ze in de late winter en het voorjaar: de ramadan en het Suikerfeest (Ramazan Bayramı) rond februari en maart, en het Offerfeest (Kurban Bayramı) rond mei. Kijk voor de exacte data in de officiële kalender. Voor bezoekers verandert de vastenmaand zelf weinig aan de kust; het zijn de feestdagen waar je rekening mee moet houden."
+        "text": "In 2027 begint de ramadan op 8 februari, duurt het Suikerfeest (Ramazan Bayramı) van 9 tot en met 11 maart en het Offerfeest (Kurban Bayramı) van 16 tot en met 19 mei, volgens de kalender van het Turkse directoraat voor religieuze zaken (Diyanet). Voor bezoekers verandert de vastenmaand zelf weinig aan de kust; het zijn de feestdagen waar je rekening mee moet houden."
       },
       {
         "type": "h2",
@@ -2603,8 +2603,8 @@ export const articles = {
         "Ja. Veel Turkse families reizen tijdens de feestdagen, dus hotels, vluchten en wegen zijn drukker dan normaal, vooral op de eerste en laatste dag."
       ],
       [
-        "Wanneer zijn de ramadan en het Suikerfeest volgend jaar?",
-        "De data schuiven elk jaar ongeveer 11 dagen naar voren. In de komende seizoenen vallen de ramadan en het Suikerfeest rond februari-maart en het Offerfeest rond mei; kijk voor de exacte data in de officiële kalender."
+        "Wanneer zijn de ramadan en het Suikerfeest in 2027?",
+        "De ramadan begint op 8 februari 2027. Het Suikerfeest is van 9 tot en met 11 maart en het Offerfeest van 16 tot en met 19 mei 2027 (Diyanet-kalender)."
       ],
       [
         "Worden transfers duurder tijdens de feestdagen?",

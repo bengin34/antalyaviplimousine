@@ -2238,15 +2238,15 @@ export const articles = {
   },
   "ramadan-bayram-antalya": {
     "slug": "ramadan-es-bajram-antalyaban",
-    "title": "Ramadán és bajrám Antalyában: amit utazóként tudnod kell",
-    "heading": "Utazás Antalyába ramadán és bajrám idején",
-    "description": "Mi változik Antalyában ramadán és a bajrám ünnepek alatt: éttermek, iftáresték, zsúfolt utak az ünnepeken, szállodák és hogyan tervezd meg a repülőtéri transzfert.",
+    "title": "Ramadán és bajrám Antalyában 2027: időpontok és tudnivalók",
+    "heading": "Antalya ramadán és bajrám idején 2027-ben",
+    "description": "A 2027-es ramadán február 8-án kezdődik, a bajrámok március 9-11. és május 16-19. között lesznek. Mi változik Antalyában, és hogyan tervezd a transzfert?",
     "excerpt": "Az üdülőhelyeken a hétköznapok ramadán alatt alig változnak. Az utána következő ünnepek viszont más kérdés - mire számíts, és hogyan tervezz körülöttük.",
     "readingMinutes": 5,
     "blocks": [
       {
         "type": "p",
-        "text": "A ramadán és a két bajrám ünnep vándorol a naptárban, minden évben nagyjából 11 nappal korábbra esik. A következő szezonokban a tél végére és tavaszra kerülnek: a ramadán és a ramadán végi ünnep (Ramazan Bayramı) nagyjából februárra és márciusra, az áldozati ünnep (Kurban Bayramı) pedig nagyjából májusra. A pontos dátumokat nézd meg a hivatalos naptárban. A látogatók számára maga a böjti hónap kevés változást hoz a parton; az ünnepekkel kell számolnod."
+        "text": "2027-ben a ramadán február 8-án kezdődik, a ramadán végi ünnep (Ramazan Bayramı) március 9. és 11. között, az áldozati ünnep (Kurban Bayramı) május 16. és 19. között lesz a török Vallásügyi Igazgatóság (Diyanet) naptára szerint. A látogatók számára maga a böjti hónap kevés változást hoz a parton; az ünnepekkel kell számolnod."
       },
       {
         "type": "h2",
@@ -2313,8 +2313,8 @@ export const articles = {
         "Igen. Sok török család utazik bajrámkor, így a szállodák, a járatok és az utak a szokásosnál zsúfoltabbak, főleg az első és az utolsó napon."
       ],
       [
-        "Mikor lesz jövőre a ramadán és a bajrám?",
-        "A dátumok minden évben nagyjából 11 nappal korábbra kerülnek. A következő szezonokban a ramadán és a ramadán végi ünnep nagyjából február-márciusra, az áldozati ünnep nagyjából májusra esik; a pontos dátumokat nézd meg a hivatalos naptárban."
+        "Mikor van a ramadán és a bajrám 2027-ben?",
+        "A ramadán 2027. február 8-án kezdődik. A ramadán végi ünnep március 9-11., az áldozati ünnep május 16-19. között lesz (Diyanet-naptár)."
       ],
       [
         "Drágulnak a transzferek bajrámkor?",

@@ -88,3 +88,19 @@ Left (top 5):
 2. Title length (217): per-locale rewrites, no template fix.
 3. Description length (125).
 4. Impressum thin HTML: legal pages, no padding planned.
+
+## 2026-12-26
+Search Console (web, last 3 months vs previous, read via browser):
+- clicks 1270 / 89, impressions 60.3k / 7.26k, CTR 2.1% / 1.2%, position 10.3 / 26.6
+- `/blog/` = 1190 of 1273 page clicks
+- top pages: de christmas 100 clicks / 3550 impr / pos 7.3; en christmas 64 / 2182 / 6.0; ru christmas 50 / 854 / 6.1
+- queries containing 2026/2027: 3 (10 impr) → no new year-titled article
+- index: 1.17k indexed, 135 not (404 55, 5xx 14, crawled 31, discovered 29). Sampled 404/5xx = old `/cop31/` and unlisted-route transfer URLs, all 404 live, none in sitemap
+
+Fixed in this PR: `ramadan-bayram-antalya` × 23 → 2027 dates (Diyanet), title/H1/description/intro/FAQ.
+
+Left:
+1. Sept 2027: christmas-and-new-year × 23 → 2027 wording (not now: ranking during peak week).
+2. After 2027-05-19: ramadan article → next year.
+3. Low CTR, high impressions: ru/pl Alanya distance (1408 / 491 impr), de arrival guide (1602), en Kaleiçi (977). Recheck 2027-02.
+4. Both COP31 guides still live (tr transport: 26 clicks / 888 impr); event over → decide refresh or 301.

@@ -2238,15 +2238,15 @@ export const articles = {
   },
   "ramadan-bayram-antalya": {
     "slug": "ramadan-och-eid-i-antalya",
-    "title": "Ramadan och eid i Antalya: det här behöver resenärer veta",
-    "heading": "Resa till Antalya under ramadan och eid",
-    "description": "Vad förändras i Antalya under ramadan och eid? Restauranger, iftarkvällar, fulla vägar under helgerna, hotell och hur du planerar din transfer från flygplatsen.",
+    "title": "Ramadan och eid i Antalya 2027: datum och bra att veta",
+    "heading": "Antalya under ramadan och eid 2027",
+    "description": "Ramadan 2027 börjar 8 februari, eidhelgerna är 9-11 mars och 16-19 maj. Vad förändras i Antalya och hur planerar du transfern från flygplatsen?",
     "excerpt": "På semesterorterna märks ramadan knappt i vardagen. Helgerna som följer är en annan sak – här är vad du kan vänta dig och hur du planerar runt dem.",
     "readingMinutes": 5,
     "blocks": [
       {
         "type": "p",
-        "text": "Ramadan och de två eidhögtiderna flyttar sig i kalendern, cirka 11 dagar tidigare varje år. De kommande säsongerna infaller de på senvintern och våren: ramadan och eid al-fitr (Ramazan Bayramı) runt februari och mars, och offerfesten eid al-adha (Kurban Bayramı) runt maj. Kontrollera den officiella kalendern för exakta datum. För besökare förändrar själva fastemånaden inte mycket vid kusten; det är helgerna du behöver planera för."
+        "text": "2027 börjar ramadan den 8 februari, eid al-fitr (Ramazan Bayramı) firas 9-11 mars och offerfesten eid al-adha (Kurban Bayramı) 16-19 maj, enligt kalendern från Turkiets religionsmyndighet Diyanet. För besökare förändrar själva fastemånaden inte mycket vid kusten; det är helgerna du behöver planera för."
       },
       {
         "type": "h2",
@@ -2313,8 +2313,8 @@ export const articles = {
         "Ja. Många turkiska familjer reser under eid, så hotell, flyg och vägar är mer belastade än vanligt, särskilt den första och sista dagen."
       ],
       [
-        "När är ramadan och eid nästa år?",
-        "Datumen flyttas cirka 11 dagar tidigare varje år. De kommande säsongerna infaller ramadan och eid al-fitr runt februari-mars och offerfesten runt maj; kontrollera den officiella kalendern för exakta datum."
+        "När är ramadan och eid 2027?",
+        "Ramadan börjar den 8 februari 2027. Eid al-fitr är 9-11 mars och offerfesten 16-19 maj 2027 (Diyanets kalender)."
       ],
       [
         "Blir transferpriserna dyrare under eid?",

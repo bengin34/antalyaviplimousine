@@ -2238,15 +2238,15 @@ export const articles = {
   },
   "ramadan-bayram-antalya": {
     "slug": "ramadao-e-eid-em-antalya",
-    "title": "Ramadão e Eid em Antalya: o que os viajantes devem saber",
-    "heading": "Viajar para Antalya durante o Ramadão e o Eid",
-    "description": "O que muda em Antalya durante o Ramadão e as festas do Eid: restaurantes, noites de iftar, estradas cheias nos feriados, hotéis e como planear o seu transfer do aeroporto.",
+    "title": "Ramadão e Eid em Antalya 2027: datas e o que esperar",
+    "heading": "Antalya durante o Ramadão e o Eid 2027",
+    "description": "O Ramadão 2027 começa a 8 de fevereiro; o Eid é de 9 a 11 de março e de 16 a 19 de maio. O que muda em Antalya e como planear o seu transfer.",
     "excerpt": "Nas estâncias turísticas, o dia a dia quase não muda durante o Ramadão. As festas que se seguem são outra história - eis o que esperar e como se organizar.",
     "readingMinutes": 5,
     "blocks": [
       {
         "type": "p",
-        "text": "O Ramadão e as duas festas do Eid deslocam-se no calendário, cerca de 11 dias mais cedo em cada ano. Nas próximas temporadas calham no final do inverno e na primavera: o Ramadão e a Festa do Fim do Ramadão (Ramazan Bayramı) por volta de fevereiro e março, e a Festa do Sacrifício (Kurban Bayramı) por volta de maio. Consulte o calendário oficial para as datas exatas. Para quem visita, o mês de jejum em si muda pouco na costa; o que é preciso planear são as festas."
+        "text": "Em 2027, o Ramadão começa a 8 de fevereiro, a Festa do Fim do Ramadão (Ramazan Bayramı) decorre de 9 a 11 de março e a Festa do Sacrifício (Kurban Bayramı) de 16 a 19 de maio, segundo o calendário da Presidência dos Assuntos Religiosos da Turquia (Diyanet). Para quem visita, o mês de jejum em si muda pouco na costa; o que é preciso planear são as festas."
       },
       {
         "type": "h2",
@@ -2313,8 +2313,8 @@ export const articles = {
         "Sim. Muitas famílias turcas viajam durante o Eid, por isso hotéis, voos e estradas estão mais movimentados do que o habitual, sobretudo no primeiro e no último dia."
       ],
       [
-        "Quando são o Ramadão e o Eid no próximo ano?",
-        "As datas avançam cerca de 11 dias em cada ano. Nas próximas temporadas, o Ramadão e a Festa do Fim do Ramadão calham por volta de fevereiro-março e a Festa do Sacrifício por volta de maio; consulte o calendário oficial para as datas exatas."
+        "Quando são o Ramadão e o Eid em 2027?",
+        "O Ramadão começa a 8 de fevereiro de 2027. A Festa do Fim do Ramadão é de 9 a 11 de março e a Festa do Sacrifício de 16 a 19 de maio de 2027 (calendário Diyanet)."
       ],
       [
         "Os preços dos transfers sobem durante o Eid?",
