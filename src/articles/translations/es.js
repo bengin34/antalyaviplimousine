@@ -3089,10 +3089,6 @@ export const articles = {
       [
         "¿Puede un coche privado entrar en la sede?",
         "Para aparcar hace falta un pase de acceso de vehículos del sistema oficial en vapp.cop31.tr. Sin él, el coche te deja donde lo permite la seguridad y espera cerca."
-      ],
-      [
-        "¿Cuánto cuesta un conductor privado para la COP31?",
-        "Nuestro paquete COP31 es una tarifa diaria: desde 300 € con una Mercedes Vito, desde 400 € con una Sprinter, combustible incluido, hasta 10 horas al día (cada hora extra: tarifa diaria ÷ 10), hasta 100 km al día (cada km extra: 5 €), pago en el vehículo."
       ]
     ]
   },

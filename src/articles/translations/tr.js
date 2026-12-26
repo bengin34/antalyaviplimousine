@@ -3379,10 +3379,6 @@ export const articles = {
       [
         "Özel araç alana girebilir mi?",
         "Park etmek için vapp.cop31.tr adresindeki resmi sistemden alınan araç giriş izni gerekiyor. İzin yoksa araç sizi güvenliğin izin verdiği yerde bırakır ve yakında bekler."
-      ],
-      [
-        "COP31 için özel şoför ne kadar?",
-        "COP31 paketimiz günlük ücretli: Mercedes Vito için 300 €'den, Sprinter için 400 €'den; yakıt dahil, günde 10 saate kadar (aşan her saat: günlük ücret ÷ 10), günde 100 km'ye kadar (aşan her km: 5 €), ödeme araçta."
       ]
     ]
   },

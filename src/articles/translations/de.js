@@ -3405,10 +3405,6 @@ export const articles = {
       [
         "Darf ein Privatwagen auf das Gelände fahren?",
         "Zum Parken braucht es einen Fahrzeugzugangsausweis aus dem offiziellen System unter vapp.cop31.tr. Ohne ihn setzt Sie das Auto dort ab, wo die Sicherheit es erlaubt, und wartet in der Nähe."
-      ],
-      [
-        "Was kostet ein privater Chauffeur zur COP31?",
-        "Unser COP31-Paket ist ein Tagespreis: ab 300 € für einen Mercedes Vito, ab 400 € für einen Sprinter, Kraftstoff inklusive, bis zu 10 Stunden pro Tag (jede weitere Stunde: Tagespreis ÷ 10), bis zu 100 km pro Tag (jeder weitere km: 5 €), Zahlung im Fahrzeug."
       ]
     ]
   },

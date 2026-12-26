@@ -9,7 +9,7 @@
 export default {
   id: "cop31-antalya-transport",
   published: "2026-11-05",
-  updated: "2026-11-05",
+  updated: "2026-12-26",
   image: "/assets/optimized/og-cop31.jpg",
   relatedRoutes: ["antalya","belek"],
 };

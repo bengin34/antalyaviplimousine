@@ -3098,10 +3098,6 @@ export const articles = {
       [
         "Může soukromé auto vjet do areálu?",
         "Parkování vyžaduje povolení pro vozidlo z oficiálního systému na vapp.cop31.tr. Bez něj vás auto vysadí tam, kde to ostraha dovolí, a počká poblíž."
-      ],
-      [
-        "Kolik stojí soukromý řidič na COP31?",
-        "Náš balíček COP31 má denní sazbu: od 300 € za Mercedes Vito, od 400 € za Sprinter, palivo v ceně, až 10 hodin denně (každá hodina navíc: denní sazba ÷ 10), až 100 km denně (každý km navíc 5 €), platba ve voze."
       ]
     ]
   },

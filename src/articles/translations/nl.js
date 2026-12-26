@@ -3379,10 +3379,6 @@ export const articles = {
       [
         "Mag een privéauto het terrein op?",
         "Parkeren vereist een voertuigpas uit het officiële systeem op vapp.cop31.tr. Zonder pas zet de auto u af waar de beveiliging dat toestaat en wacht in de buurt."
-      ],
-      [
-        "Wat kost een privéchauffeur voor COP31?",
-        "Ons COP31-pakket is een dagtarief: vanaf € 300 voor een Mercedes Vito, vanaf € 400 voor een Sprinter, brandstof inbegrepen, tot 10 uur per dag (elk extra uur: dagtarief ÷ 10), tot 100 km per dag (elke extra km: € 5), te betalen in de auto."
       ]
     ]
   },

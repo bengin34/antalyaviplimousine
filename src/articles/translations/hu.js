@@ -3089,10 +3089,6 @@ export const articles = {
       [
         "Behajthat egy magánautó a helyszínre?",
         "A parkoláshoz járműbelépési engedély kell a vapp.cop31.tr hivatalos rendszeréből. Enélkül az autó ott tesz ki, ahol a biztonsági szabályok engedik, és a közelben vár."
-      ],
-      [
-        "Mennyibe kerül egy magánsofőr a COP31 idejére?",
-        "A COP31 csomagunk napidíjas: 300 €-tól egy Mercedes Vitóért, 400 €-tól egy Sprinterért, üzemanyaggal, napi 10 óráig (minden további óra: napidíj ÷ 10), napi 100 km-ig (minden további km: 5 €), fizetés a járműben."
       ]
     ]
   },

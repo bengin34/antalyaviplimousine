@@ -3089,10 +3089,6 @@ export const articles = {
       [
         "Får en privat bil köra in på området?",
         "Parkering kräver ett fordonstillstånd från det officiella systemet på vapp.cop31.tr. Utan tillstånd släpper bilen av dig där säkerheten tillåter och väntar i närheten."
-      ],
-      [
-        "Vad kostar en privat chaufför under COP31?",
-        "Vårt COP31-paket har ett dagspris: från 300 € för en Mercedes Vito, från 400 € för en Sprinter, bränsle ingår, upp till 10 timmar per dag (varje extra timme: dagspris ÷ 10), upp till 100 km per dag (varje extra km: 5 €), betalning i bilen."
       ]
     ]
   },

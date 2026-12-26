@@ -3089,10 +3089,6 @@ export const articles = {
       [
         "Une voiture privée peut-elle entrer sur le site ?",
         "Le stationnement exige un laissez-passer véhicule obtenu via le système officiel sur vapp.cop31.tr. Sans laissez-passer, la voiture vous dépose là où la sécurité le permet et attend à proximité."
-      ],
-      [
-        "Combien coûte un chauffeur privé pour la COP31 ?",
-        "Notre offre COP31 est un tarif journalier : dès 300 € pour un Mercedes Vito, dès 400 € pour un Sprinter, carburant inclus, jusqu'à 10 heures par jour (heure supplémentaire : tarif journalier ÷ 10), jusqu'à 100 km par jour (km supplémentaire : 5 €), payable dans le véhicule."
       ]
     ]
   },
