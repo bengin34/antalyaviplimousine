@@ -104,3 +104,9 @@ Left:
 2. After 2027-05-19: ramadan article → next year.
 3. Low CTR, high impressions: ru/pl Alanya distance (1408 / 491 impr), de arrival guide (1602), en Kaleiçi (977). Recheck 2027-02.
 4. Both COP31 guides still live (tr transport: 26 clicks / 888 impr); event over → decide refresh or 301.
+
+## 2026-12-29 (MEN-4560)
+- Crawl: 1191 URLs. FATAL 0 · REVENUE 7 · FLUFF 335 (215 title, 120 description)
+- GSC: no data | skipped: no cache; service account lacks property
+- Fixed: nothing
+- Left: 1) GSC access 2) 7 thin impressum/kunye legal pages 3) 335 title/description length notices
