@@ -1,12 +1,18 @@
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { getFunctionErrorMessage } from "../../../src/lib/api.js";
 import { invokeFunction } from "../../../src/lib/supabase-rest";
-import { publicRouteSlugs, routeCatalog } from "../../../src/routes.js";
+import { bookableRouteSlugs, routeCatalog } from "../../../src/routes.js";
 import {
+  isRoutePriceInvalid,
+  isRoutePriceMissing,
   MAX_EXTRA_DOCUMENTS,
+  REQUIRED_ROUTE_SLUGS,
+  routePricesError,
   validateDriverApplication,
   type DriverApplicationErrors,
 } from "../../../supabase/functions/_shared/driver-application";
+import { routeFare, type LivePriceOverrides } from "../lib/booking";
+import { useLivePrices } from "../lib/live-prices";
 import { shrinkPhoto } from "../lib/shrink-photo";
 import { Icon } from "./Icon";
 import { StaticPageHeader } from "./StaticPageHeader";
@@ -15,9 +21,27 @@ const whatsApp = `https://wa.me/905302655790?text=${encodeURIComponent("Merhaba,
 
 const vehiclePhotoLabels = ["Aracın önü", "Aracın yanı", "Koltuklar"];
 
-const routes = publicRouteSlugs
+type RouteSlug = keyof typeof routeCatalog;
+
+// "Alanya" is left out: its three parts sell at different fares and are asked one by one.
+const routes = (bookableRouteSlugs as RouteSlug[])
+  .filter((slug) => slug !== "alanya")
   .map((slug) => ({ slug, name: routeCatalog[slug].names.tr, distanceKm: routeCatalog[slug].distanceKm }))
   .sort((a, b) => a.distanceKm - b.distanceKm);
+const routeGroups = [
+  { title: "Antalya ve çevresi", hint: "Hepsine fiyat yaz.", routes: routes.filter(({ slug }) => REQUIRED_ROUTE_SLUGS.includes(slug)) },
+  { title: "Uzun rotalar", hint: "Gitmediğin rotayı boş bırak.", routes: routes.filter(({ slug }) => !REQUIRED_ROUTE_SLUGS.includes(slug)) },
+];
+
+const MIN_PROFIT_EUR = 15;
+
+/** True when the customer's fare leaves us less than MIN_PROFIT_EUR. */
+function isPriceHigh(slug: RouteSlug, price: string | undefined, vehicleModel: string, live: LivePriceOverrides | null) {
+  if (!price || isRoutePriceInvalid(price)) return false;
+  // shortcut: big vans are recognised by name; ask for the vehicle class if a model is missed.
+  const vehicle = /sprinter|crafter|transit|ducato|master|boxer|jumper|movano|daily/i.test(vehicleModel) ? "sprinter" : "vito";
+  return routeFare(slug, vehicle, live) - Number(price) < MIN_PROFIT_EUR;
+}
 
 type FormErrors = DriverApplicationErrors & Partial<Record<"vehicle_photos" | "registration_photo", string>>;
 
@@ -122,6 +146,9 @@ function Section({ title, intro, children }: { title: string; intro?: string; ch
   );
 }
 
+const filled = (prices: Record<string, string>) =>
+  Object.fromEntries(Object.entries(prices).filter(([, price]) => price));
+
 const readApplication = (form: HTMLFormElement) => {
   const data = new FormData(form);
   const seat = data.get("has_child_seat");
@@ -131,11 +158,9 @@ const readApplication = (form: HTMLFormElement) => {
         .map((name) => [name, data.get(name)]),
     ),
     has_child_seat: seat === null ? undefined : seat === "yes",
-    route_prices: Object.fromEntries(
-      routes
-        .map(({ slug }) => [slug, String(data.get(`price-${slug}`) ?? "").trim()])
-        .filter(([, price]) => price),
-    ),
+    route_prices: filled(Object.fromEntries(
+      routes.map(({ slug }) => [slug, String(data.get(`price-${slug}`) ?? "").trim()]),
+    )),
     consent: data.get("consent") === "on",
   };
 };
@@ -144,10 +169,14 @@ export function DriverApplicationPage() {
   const [vehiclePhotos, setVehiclePhotos] = useState<Array<Blob | null>>(() => vehiclePhotoLabels.map(() => null));
   const [registration, setRegistration] = useState<Blob | null>(null);
   const [extras, setExtras] = useState<Blob[]>([]);
+  const [prices, setPrices] = useState<Record<string, string>>({});
+  const [vehicleModel, setVehicleModel] = useState("");
+  const live = useLivePrices();
   const [errors, setErrors] = useState<FormErrors>({});
   const [submitError, setSubmitError] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [sent, setSent] = useState(false);
+  const routeError = errors.route_prices && routePricesError(filled(prices));
   const formRef = useRef<HTMLFormElement>(null);
   const headingRef = useRef<HTMLHeadingElement>(null);
 
@@ -222,9 +251,10 @@ export function DriverApplicationPage() {
             ref={formRef} className="driver-form" noValidate
             onSubmit={(event) => void submit(event)}
             onChange={(event) => {
-              const { name } = event.target as unknown as HTMLInputElement;
-              const field = name.startsWith("price-") ? "route_prices" : name;
-              setErrors((current) => (field in current ? { ...current, [field]: undefined } : current));
+              const { name, value } = event.target as unknown as HTMLInputElement;
+              if (name.startsWith("price-")) setPrices((current) => ({ ...current, [name.slice(6)]: value.trim() }));
+              if (name === "vehicle_model") setVehicleModel(value);
+              setErrors((current) => (name in current ? { ...current, [name]: undefined } : current));
             }}
           >
             <p className="driver-prepare">
@@ -308,25 +338,40 @@ export function DriverApplicationPage() {
 
             <Section
               title="Rota fiyatların"
-              intro="Antalya Havalimanı’ndan tek yön, araç başına, euro. Gitmediğin rotayı boş bırak."
+              intro="Antalya Havalimanı’ndan tek yön, araç başına, euro."
             >
               <div>
-                <ErrorText name="route_prices" error={errors.route_prices} />
-                <ul className="driver-routes">
-                  {routes.map(({ slug, name, distanceKm }) => (
-                    <li key={slug}>
-                      <label htmlFor={`driver-price-${slug}`}>{name} <small>{distanceKm} km</small></label>
-                      <span>
-                        <input
-                          id={`driver-price-${slug}`} name={`price-${slug}`}
-                          inputMode="numeric" maxLength={4} autoComplete="off"
-                          {...invalid("route_prices", errors.route_prices)}
-                        />
-                        <span aria-hidden="true">€</span>
-                      </span>
-                    </li>
-                  ))}
-                </ul>
+                <ErrorText name="route_prices" error={routeError} />
+                {routeGroups.map((group) => (
+                  <div key={group.title} className="driver-route-group">
+                    <h3>{group.title}</h3>
+                    <p className="driver-hint">{group.hint}</p>
+                    <ul className="driver-routes">
+                      {group.routes.map(({ slug, name, distanceKm }) => {
+                        const price = prices[slug];
+                        const wrong = routeError && (isRoutePriceMissing(slug, price) || isRoutePriceInvalid(price));
+                        const high = isPriceHigh(slug, price, vehicleModel, live);
+                        return (
+                          <li key={slug}>
+                            <label htmlFor={`driver-price-${slug}`}>{name} <small>{distanceKm} km</small></label>
+                            <span>
+                              <input
+                                id={`driver-price-${slug}`} name={`price-${slug}`}
+                                inputMode="numeric" maxLength={4} autoComplete="off"
+                                aria-describedby={high ? `driver-high-${slug}` : undefined}
+                                {...(wrong ? invalid("route_prices", routeError) : {})}
+                              />
+                              <span aria-hidden="true">€</span>
+                            </span>
+                            <p className="driver-high" id={`driver-high-${slug}`} role="status">
+                              {high && "Bu rota için yüksek bir fiyat. Böyle gönderirsen transfer alma şansın azalır."}
+                            </p>
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  </div>
+                ))}
               </div>
             </Section>
 

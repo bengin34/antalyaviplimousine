@@ -104,12 +104,17 @@
 .driver-photo .icon { float: right; width: 20px; height: 20px; color: var(--gold-light); }
 
 .driver-routes { display: grid; column-gap: 40px; margin: 0; padding: 0; list-style: none; }
-.driver-error + .driver-routes { margin-top: 12px; }
+.driver-route-group + .driver-route-group { margin-top: 36px; }
+.driver-error + .driver-route-group { margin-top: 16px; }
+.driver-route-group h3 { margin: 0 0 4px; font-size: 1rem; font-weight: 600; }
+.driver-route-group .driver-routes { margin-top: 8px; }
 .driver-routes li {
   display: flex;
+  flex-wrap: wrap;
+  align-content: start;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  gap: 0 16px;
   padding-block: 8px;
   border-bottom: 1px solid var(--line);
 }
@@ -117,6 +122,9 @@
 .driver-routes small { display: block; color: #63625c; font-size: 0.85rem; font-weight: 400; font-variant-numeric: tabular-nums; }
 .driver-routes li > span { display: flex; align-items: center; gap: 8px; }
 .driver-routes input { width: 88px; text-align: right; font-variant-numeric: tabular-nums; }
+
+.driver-high { flex: 0 0 100%; margin: 0; color: #7a4b00; font-size: 0.9rem; font-weight: 500; line-height: 1.45; }
+.driver-high:not(:empty) { margin-top: 8px; }
 
 .driver-privacy h3 { margin: 0 0 8px; font-size: 1rem; font-weight: 600; }
 .driver-privacy p { max-width: 70ch; margin: 0; color: #63625c; font-size: 0.9rem; line-height: 1.65; }

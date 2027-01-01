@@ -1,11 +1,13 @@
 import { describe, expect, test } from 'vitest'
-import { bookableRouteSlugs } from '../../../src/routes.js'
-import { isJpeg, normalizePhone, normalizePlate, validateDriverApplication } from './driver-application'
+import { bookableRouteSlugs, routeCatalog } from '../../../src/routes.js'
+import { isJpeg, normalizePhone, normalizePlate, REQUIRED_ROUTE_SLUGS, validateDriverApplication } from './driver-application'
+
+const nearby = Object.fromEntries(REQUIRED_ROUTE_SLUGS.map(slug => [slug, '35']))
 
 const valid = {
   full_name: '  Mehmet   Yılmaz ', phone: '0532 123 45 67', greeter_phone: '',
   vehicle_model: 'Mercedes Vito', vehicle_year: '2022', plate: '07abc123',
-  english_level: 'basic', has_child_seat: false, route_prices: { belek: '35', side: '45' },
+  english_level: 'basic', has_child_seat: false, route_prices: { ...nearby, kas: '150' },
   note: '', consent: true,
 }
 const now = new Date('2027-01-01T12:00:00Z')
@@ -18,7 +20,7 @@ describe('driver application rules', () => {
       data: {
         full_name: 'Mehmet Yılmaz', phone: '+905321234567', greeter_phone: null,
         vehicle_model: 'Mercedes Vito', vehicle_year: 2022, plate: '07 ABC 123',
-        english_level: 'basic', has_child_seat: false, route_prices: { belek: 35, side: 45 }, note: null,
+        english_level: 'basic', has_child_seat: false, route_prices: { ...Object.fromEntries(REQUIRED_ROUTE_SLUGS.map(slug => [slug, 35])), kas: 150 }, note: null,
       },
     })
   })
@@ -45,9 +47,15 @@ describe('driver application rules', () => {
   })
 
   test('rejects missing, fractional and out-of-range prices and made-up routes', () => {
-    for (const route_prices of [{}, null, { belek: '45,5' }, { belek: '0' }, { belek: 9999 }, { '<b>': 40 }]) {
+    const { belek: _, ...withoutBelek } = nearby
+    for (const route_prices of [{}, null, withoutBelek, { ...nearby, belek: ' ' }, { ...nearby, belek: '45,5' }, { ...nearby, belek: '0' }, { ...nearby, kas: 9999 }, { ...nearby, '<b>': 40 }]) {
       expect(errorsOf({ route_prices })).toEqual(['route_prices'])
     }
+  })
+
+  test('requires exactly the routes up to 140 km, with Alanya asked in its three parts', () => {
+    const near = bookableRouteSlugs.filter(slug => slug !== 'alanya' && routeCatalog[slug].distanceKm <= 140)
+    expect([...REQUIRED_ROUTE_SLUGS].sort()).toEqual([...near].sort())
   })
 
   test('accepts every route the site sells', () => {

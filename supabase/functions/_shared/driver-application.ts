@@ -8,6 +8,12 @@ export const MAX_EXTRA_DOCUMENTS = 3
 export const MAX_FILE_BYTES = 3 * 1024 * 1024
 export const ENGLISH_LEVELS = ['none', 'basic', 'good'] as const
 
+/** Antalya ve çevresi: her şoför hepsine fiyat verir. Daha uzun rotalar isteğe bağlı. */
+export const REQUIRED_ROUTE_SLUGS = [
+  'antalya', 'belek', 'bogazkent', 'kemer', 'side', 'manavgat', 'tekirova', 'kizilagac', 'kumluca',
+  'alanya_bati', 'alanya_merkez', 'alanya_dogu',
+]
+
 export type DriverApplication = {
   full_name: string
   phone: string
@@ -46,6 +52,27 @@ export function normalizePlate(value: unknown): string | null {
   return match ? `${match[1]} ${match[2]} ${match[3]}` : null
 }
 
+/** Form, eksik ya da hatalı kutuyu tek tek işaretlemek için bunu kullanır. */
+export function isRoutePriceMissing(slug: string, price: unknown) {
+  return REQUIRED_ROUTE_SLUGS.includes(slug) && clean(price) === ''
+}
+
+export function isRoutePriceInvalid(price: unknown) {
+  if (clean(price) === '') return false
+  const euros = Number(price)
+  return !Number.isInteger(euros) || euros < 5 || euros > 2000
+}
+
+export function routePricesError(prices: Record<string, unknown>): string | undefined {
+  if (REQUIRED_ROUTE_SLUGS.some(slug => isRoutePriceMissing(slug, prices[slug]))) {
+    return 'Antalya ve çevresindeki bütün rotalara fiyat yaz.'
+  }
+  const routes = Object.entries(prices)
+  if (routes.length > 40 || routes.some(([slug, price]) => !/^[a-z_]{2,40}$/.test(slug) || clean(price) === '' || isRoutePriceInvalid(price))) {
+    return 'Fiyatlar 5 ile 2000 € arasında tam sayı olmalı.'
+  }
+}
+
 export function validateDriverApplication(input: Record<string, unknown>, now = new Date()):
   | { data: DriverApplication; errors: null }
   | { data: null; errors: DriverApplicationErrors } {
@@ -76,16 +103,9 @@ export function validateDriverApplication(input: Record<string, unknown>, now = 
   if (!englishLevel) errors.english_level = 'İngilizce seviyeni seç.'
   if (typeof input.has_child_seat !== 'boolean') errors.has_child_seat = 'Çocuk koltuğun olup olmadığını seç.'
 
-  const routes = Object.entries(Object(input.route_prices) as Record<string, unknown>)
-  const routePrices = Object.fromEntries(routes.map(([slug, price]) => [slug, Number(price)]))
-  if (routes.length === 0) errors.route_prices = 'En az bir rota için fiyat yaz.'
-  else if (
-    routes.length > 40 ||
-    Object.entries(routePrices).some(([slug, price]) =>
-      !/^[a-z_]{2,40}$/.test(slug) || !Number.isInteger(price) || price < 5 || price > 2000)
-  ) {
-    errors.route_prices = 'Fiyatlar 5 ile 2000 € arasında tam sayı olmalı.'
-  }
+  const typedPrices = Object(input.route_prices) as Record<string, unknown>
+  const priceError = routePricesError(typedPrices)
+  if (priceError) errors.route_prices = priceError
 
   const note = clean(input.note)
   if (note.length > 500) errors.note = 'Not en fazla 500 karakter olabilir.'
@@ -103,7 +123,7 @@ export function validateDriverApplication(input: Record<string, unknown>, now = 
       plate: plate!,
       english_level: englishLevel!,
       has_child_seat: input.has_child_seat as boolean,
-      route_prices: routePrices,
+      route_prices: Object.fromEntries(Object.entries(typedPrices).map(([slug, price]) => [slug, Number(price)])),
       note: note || null,
     },
   }
