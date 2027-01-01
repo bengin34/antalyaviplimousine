@@ -102,6 +102,10 @@ describe("DriverApplicationPage", () => {
     expect(warning()).toBeInTheDocument();
     type("Marka ve model", "Mercedes Sprinter");
     expect(warning()).toBeNull();
+    type("Marka ve model", "Ford Transit Custom");
+    expect(warning()).toBeInTheDocument();
+    type("Marka ve model", "Ford Transit");
+    expect(warning()).toBeNull();
     typePrice("belek", "66");
     expect(warning()).toBeInTheDocument();
 

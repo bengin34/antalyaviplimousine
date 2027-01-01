@@ -39,7 +39,7 @@ const MIN_PROFIT_EUR = 15;
 function isPriceHigh(slug: RouteSlug, price: string | undefined, vehicleModel: string, live: LivePriceOverrides | null) {
   if (!price || isRoutePriceInvalid(price)) return false;
   // shortcut: big vans are recognised by name; ask for the vehicle class if a model is missed.
-  const vehicle = /sprinter|crafter|transit|ducato|master|boxer|jumper|movano|daily/i.test(vehicleModel) ? "sprinter" : "vito";
+  const vehicle = /sprinter|crafter|transit(?!\s*custom)|ducato|master|boxer|jumper|movano|daily/i.test(vehicleModel) ? "sprinter" : "vito";
   return routeFare(slug, vehicle, live) - Number(price) < MIN_PROFIT_EUR;
 }
 
