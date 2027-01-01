@@ -1448,6 +1448,7 @@ export function HomePage({ initialLanguage }: { initialLanguage: string }) {
               {isArticleLanguage(language) && (
                 <a href={blogPath(language)}>{blogText(language).blog}</a>
               )}
+              {language === "tr" && <a href="/tr/soforumuz-ol/">Şoförümüz ol</a>}
               <a href={imprintHref}>Impressum</a>
               <a href={privacyHref}>Privacy</a>
             </div>

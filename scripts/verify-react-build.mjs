@@ -1,7 +1,7 @@
 import { readFile, stat } from "node:fs/promises";
 import path from "node:path";
 import { JSDOM } from "jsdom";
-import { airportMapLanguages, airportMapPaths, articlePaths, b2bPaths, landOfLegendsLanguages, landOfLegendsPaths, blogPaths, clinicPaths, healthPaths, homePaths, hotelPaths, legalPaths, prerenderPaths, publicLanguages, sitemapPaths, transferPaths } from "../src/public-paths.js";
+import { airportMapLanguages, airportMapPaths, articlePaths, b2bPaths, driverApplicationPaths, landOfLegendsLanguages, landOfLegendsPaths, blogPaths, clinicPaths, healthPaths, homePaths, hotelPaths, legalPaths, prerenderPaths, publicLanguages, sitemapPaths, transferPaths } from "../src/public-paths.js";
 import { articleLanguages, articlesForLanguage, blogPath } from "../src/articles/index.js";
 import { publicRouteSlugs, routeCatalog } from "../src/routes.js";
 import { AGENCY_DISCOUNT_EUR, agencyPrice } from "../src/b2b-pricing.js";
@@ -14,6 +14,7 @@ const homeSet = new Set(homePaths);
 const healthSet = new Set(healthPaths);
 const clinicSet = new Set(clinicPaths);
 const b2bSet = new Set(b2bPaths);
+const driverApplicationSet = new Set(driverApplicationPaths);
 const landOfLegendsSet = new Set(landOfLegendsPaths);
 const airportMapSet = new Set(airportMapPaths);
 const transferSet = new Set(transferPaths);
@@ -70,6 +71,9 @@ for (const urlPath of prerenderPaths) {
     // Indexed, but published in English alone — an hreflang set here would
     // point at translations that do not exist.
     if (alternateCount !== 0) fail(`${urlPath}: English-only partner page must not publish language alternates`);
+  } else if (driverApplicationSet.has(urlPath)) {
+    if (alternateCount !== 0) fail(`${urlPath}: Turkish-only driver page must not publish language alternates`);
+    if (!document.querySelector(".driver-form")) fail(`${urlPath}: driver application form is missing`);
   } else if (landOfLegendsSet.has(urlPath)) {
     // Published in four languages; its hreflang set names exactly those + x-default.
     if (alternateCount !== landOfLegendsLanguages.length + 1) fail(`${urlPath}: expected ${landOfLegendsLanguages.length + 1} Land of Legends language alternates, found ${alternateCount}`);

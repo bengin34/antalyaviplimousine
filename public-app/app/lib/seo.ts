@@ -454,6 +454,20 @@ export function b2bMeta() {
   ];
 }
 
+/** Turkish only, like the page itself, so it claims no hreflang alternates. */
+export function driverApplicationMeta() {
+  const title = "Antalya Transfer Şoförü Başvurusu | Antalya VIP Tourism";
+  const description = "Kendi aracınla Antalya Havalimanı transferlerinde çalışmak için başvur. Araç fotoğraflarını, ruhsatını ve rota fiyatlarını tek formda gönder.";
+  const url = `${domain}/tr/soforumuz-ol/`;
+
+  return [
+    { title },
+    { name: "description", content: description },
+    { tagName: "link", rel: "canonical", href: url },
+    ...socialDescriptors(title, description, url, "tr_TR"),
+  ];
+}
+
 /**
  * The Land of Legends excursion page. Its hreflang set names only the four
  * languages the page exists in, so no alternate points at a missing page.

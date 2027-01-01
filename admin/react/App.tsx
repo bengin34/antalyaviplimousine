@@ -10,6 +10,7 @@ import BudgetPage from './pages/BudgetPage'
 import ProfitLossPage from './pages/ProfitLossPage'
 import PriceControlPage from './pages/PriceControlPage'
 import DriverCommsPage from './pages/DriverCommsPage'
+import DriverApplicationsPage from './pages/DriverApplicationsPage'
 import FunnelPage from './pages/FunnelPage'
 import InboxPage from './pages/InboxPage'
 import { clearTimelineCache } from './pages/timeline-logic'
@@ -87,6 +88,7 @@ export default function App() {
   if (hash === '#inbox') return <InboxPage navigate={navigate} />
   if (hash === '#funnel') return <FunnelPage navigate={navigate} />
   if (hash === '#driver-comms') return <DriverCommsPage navigate={navigate} />
+  if (hash === '#driver-applications') return <DriverApplicationsPage navigate={navigate} />
   if (hash === '#prices') return <PriceControlPage navigate={navigate} />
   if (hash.startsWith('#detail/')) {
     const detailPath = hash.slice('#detail/'.length)

@@ -246,9 +246,12 @@ export async function invokeFunction<Data = unknown>(
   let timeoutId: ReturnType<typeof setTimeout> | undefined;
   try {
     const headers: Record<string, string> = { ...authHeaders(config) };
-    let body: string | undefined;
+    let body: string | FormData | undefined;
     if (options.body !== undefined && options.body !== null) {
-      if (typeof options.body === "string") {
+      if (options.body instanceof FormData) {
+        // No Content-Type: fetch adds it together with the multipart boundary.
+        body = options.body;
+      } else if (typeof options.body === "string") {
         headers["Content-Type"] = "text/plain";
         body = options.body;
       } else {
