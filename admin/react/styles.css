@@ -1799,3 +1799,32 @@ select.ledger-cell-input { width: auto; text-align: left; }
   .funnel-content > .budget-section { grid-column: 6 / -1; }
   .funnel-content > .budget-kpi-grid + .budget-section { grid-column: 1 / 6; grid-row: 2 / span 3; }
 }
+
+/* ── Şoför başvuruları ───────────────────────────────────────────── */
+.driver-app-open { width: 100%; margin-bottom: 16px; }
+.driver-app-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-bottom: 16px; }
+.driver-app-toolbar label { font-weight: 600; }
+.driver-app-toolbar select { flex: 1 1 220px; width: auto; }
+.driver-app-toolbar a, .driver-app dd a { color: var(--blue); text-underline-offset: 3px; }
+.driver-app-list { display: grid; gap: 16px; }
+.driver-app { display: grid; gap: 14px; margin-bottom: 0; cursor: default; }
+.driver-app-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.driver-app-head h2 { font-size: 18px; font-weight: 700; overflow-wrap: anywhere; }
+.driver-app-head p { margin-top: 4px; color: var(--text-muted); font-size: 14px; }
+.driver-app-plate { white-space: nowrap; }
+.driver-app-price { font-size: 22px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.driver-app-photos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.driver-app-photos > * { display: grid; place-items: center; aspect-ratio: 4 / 3; overflow: hidden; border-radius: var(--radius-sm); background: var(--surface-soft); color: var(--text-muted); font-size: 12px; text-align: center; }
+.driver-app-photos img { width: 100%; height: 100%; object-fit: cover; }
+.driver-app-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+.driver-app-facts dt { color: var(--text-muted); font-size: 12px; }
+.driver-app-facts dd { margin: 2px 0 0; font-size: 15px; }
+.driver-app-docs { display: flex; flex-wrap: wrap; gap: 4px 12px; }
+.driver-app-note { padding: 10px 12px; border-radius: var(--radius-sm); background: var(--surface-soft); font-size: 14px; overflow-wrap: anywhere; }
+.driver-app summary { min-height: 32px; color: var(--text); font-size: 14px; font-weight: 600; cursor: pointer; }
+.driver-app-prices { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 0 24px; margin: 4px 0 0; padding: 0; list-style: none; }
+.driver-app-prices li { display: flex; justify-content: space-between; padding: 7px 0; border-bottom: 1px solid var(--border-soft); font-size: 14px; font-variant-numeric: tabular-nums; }
+.inbox-send.driver-app-message { flex: 1 1 130px; border-color: rgba(88, 214, 141, 0.4); background: var(--green-bg); color: var(--green); }
+.inbox-send.driver-app-delete { color: var(--red); }
+.driver-app :focus-visible, .driver-app-toolbar :focus-visible, .driver-app-open:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+.driver-comms-page > .driver-link-error { margin-bottom: 16px; color: var(--red); }

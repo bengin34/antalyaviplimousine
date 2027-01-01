@@ -37,6 +37,9 @@ export const clinicPaths = Object.freeze(["/clinic/"]);
 /** English only: the partner page addresses agencies, who trade in English. */
 export const b2bPaths = Object.freeze(["/b2b/"]);
 
+/** Turkish only: the application form addresses drivers based in Antalya. */
+export const driverApplicationPaths = Object.freeze(["/tr/soforumuz-ol/"]);
+
 /** The Land of Legends excursion page — published in every site language. */
 export const landOfLegendsLanguages = publicLanguages;
 export const landOfLegendsPaths = Object.freeze(
@@ -60,6 +63,7 @@ export const prerenderPaths = Object.freeze([
   ...healthPaths,
   ...clinicPaths,
   ...b2bPaths,
+  ...driverApplicationPaths,
   ...landOfLegendsPaths,
   ...airportMapPaths,
   ...transferPaths,
@@ -72,6 +76,7 @@ export const prerenderPaths = Object.freeze([
 export const sitemapPaths = Object.freeze([
   ...homePaths,
   ...b2bPaths,
+  ...driverApplicationPaths,
   ...landOfLegendsPaths,
   ...airportMapPaths,
   ...transferPaths,

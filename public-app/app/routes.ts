@@ -49,6 +49,7 @@ export default [
   route("zh/health", "./routes/health.tsx", { id: "health-zh" }),
   route("clinic", "./routes/clinic.tsx", { id: "clinic-tr" }),
   route("b2b", "./routes/b2b.tsx", { id: "b2b-en" }),
+  route("tr/soforumuz-ol", "./routes/driver-application.tsx", { id: "driver-application-tr" }),
   // The Land of Legends excursion page, one per site language.
   route("land-of-legends", "./routes/land-of-legends.tsx", { id: "land-of-legends-en" }),
   route("de/land-of-legends", "./routes/land-of-legends.tsx", { id: "land-of-legends-de" }),

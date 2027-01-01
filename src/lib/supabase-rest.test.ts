@@ -178,6 +178,16 @@ describe("invokeFunction (FunctionsClient parity)", () => {
     });
   });
 
+  test("FormData is sent as is, without a Content-Type of our own", async () => {
+    fetchMock.mockResolvedValue(json({ ok: true }));
+    const body = new FormData();
+    body.append("application", "{}");
+
+    await invokeFunction("submit-driver-application", { body }, config);
+    expect(fetchMock.mock.calls[0][1].body).toBe(body);
+    expect(fetchMock.mock.calls[0][1].headers).toEqual({ apikey: "anon-key", Authorization: "Bearer anon-key" });
+  });
+
   test("a non-JSON success body is returned as text", async () => {
     fetchMock.mockResolvedValue(new Response("ok", { headers: { "Content-Type": "text/plain" } }));
     await expect(invokeFunction("ping", {}, config)).resolves.toMatchObject({ data: "ok", error: null });

@@ -1,0 +1,139 @@
+.driver-hero {
+  background: linear-gradient(160deg, #0b0b0b 0%, #1a1008 100%);
+  padding: 64px 20px 48px;
+}
+.driver-hero > * { max-width: 920px; margin-inline: auto; }
+.driver-hero h1 {
+  margin-block: 0 16px;
+  color: #fff;
+  font-family: var(--serif);
+  font-size: clamp(2.2rem, 6vw, 3.4rem);
+  font-weight: 400;
+  line-height: 1.1;
+}
+.driver-hero h1:focus { outline: none; }
+.driver-hero p {
+  margin-block: 0;
+  color: rgba(255, 255, 255, 0.76);
+  font-size: 1.05rem;
+  line-height: 1.6;
+}
+
+.driver-form,
+.driver-sent { max-width: 960px; margin: 0 auto; padding: 32px 20px 80px; }
+.driver-prepare { margin: 0 0 32px; color: var(--ink); font-size: 1rem; line-height: 1.6; }
+
+.driver-section {
+  display: grid;
+  gap: 24px;
+  padding-block: 32px;
+  border-top: 1px solid var(--line);
+}
+.driver-section h2 { margin: 0; color: var(--ink); font-size: 1.25rem; font-weight: 600; text-wrap: balance; }
+.driver-section > div:first-child p { margin: 8px 0 0; color: #63625c; font-size: 0.95rem; line-height: 1.6; }
+.driver-section-fields { display: grid; gap: 22px; min-width: 0; }
+
+.driver-field { min-width: 0; margin: 0; padding: 0; border: 0; }
+.driver-field > label,
+.driver-field > legend { display: block; margin-bottom: 8px; padding: 0; color: var(--ink); font-size: 0.95rem; font-weight: 600; }
+.driver-field > input,
+.driver-field > textarea,
+.driver-routes input {
+  width: 100%;
+  min-height: 50px;
+  padding: 12px 14px;
+  border: 1px solid #918d82;
+  border-radius: 8px;
+  background: #fff;
+  color: var(--ink);
+  caret-color: var(--gold-dark);
+  /* 16px: below it iOS zooms the page when the field is focused. */
+  font: inherit;
+  font-size: 16px;
+}
+.driver-field > textarea { resize: vertical; line-height: 1.5; }
+.driver-form ::placeholder { color: #706f69; opacity: 1; }
+.driver-form :is(input, textarea)[aria-invalid="true"] { border-color: #a93226; }
+.driver-form :is(input, textarea, a, button):focus-visible { outline: 2px solid var(--gold-dark); outline-offset: 2px; }
+.driver-hint { margin: 8px 0 0; color: #63625c; font-size: 0.875rem; line-height: 1.5; }
+.driver-error { margin: 8px 0 0; color: #a93226; font-size: 0.9rem; font-weight: 600; line-height: 1.45; }
+.driver-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
+
+.driver-choice > div { display: flex; flex-wrap: wrap; gap: 8px; }
+.driver-choice label { position: relative; flex: 1 1 88px; cursor: pointer; }
+.driver-choice input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.driver-choice label span {
+  display: grid;
+  min-height: 50px;
+  place-items: center;
+  padding: 8px 12px;
+  border: 1px solid #918d82;
+  border-radius: 8px;
+  background: #fff;
+  color: var(--ink);
+  font-weight: 500;
+  transition: background-color 0.16s ease-out, color 0.16s ease-out;
+}
+.driver-choice label:hover span { border-color: var(--ink); }
+.driver-choice input:checked + span { border-color: var(--ink); background: var(--ink); color: #fff; }
+.driver-choice input:focus-visible + span { outline: 2px solid var(--gold-dark); outline-offset: 2px; }
+.driver-choice input[aria-invalid="true"] + span { border-color: #a93226; }
+
+.driver-photos { display: grid; grid-template-columns: repeat(auto-fill, minmax(136px, 1fr)); gap: 12px; }
+.driver-photo {
+  position: relative;
+  display: flex;
+  aspect-ratio: 4 / 3;
+  align-items: flex-end;
+  overflow: hidden;
+  border: 1px dashed #918d82;
+  border-radius: 8px;
+  background: var(--cream);
+  color: var(--ink);
+  cursor: pointer;
+}
+.driver-photo:hover { border-color: var(--ink); }
+.driver-photo:has(input:focus-visible) { outline: 2px solid var(--gold-dark); outline-offset: 2px; }
+.driver-photo:has(input[aria-invalid="true"]) { border-color: #a93226; }
+.driver-photo.has-photo { border-style: solid; }
+.driver-photo input { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.driver-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.driver-photo > span { position: relative; width: 100%; padding: 10px 12px; font-size: 0.95rem; font-weight: 600; line-height: 1.35; }
+.driver-photo.has-photo > span { background: rgba(9, 9, 9, 0.78); color: #fff; }
+.driver-photo small { display: block; font-size: 0.85rem; font-weight: 400; text-decoration: underline; text-underline-offset: 3px; }
+.driver-photo .icon { float: right; width: 20px; height: 20px; color: var(--gold-light); }
+
+.driver-routes { display: grid; column-gap: 40px; margin: 0; padding: 0; list-style: none; }
+.driver-error + .driver-routes { margin-top: 12px; }
+.driver-routes li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-block: 8px;
+  border-bottom: 1px solid var(--line);
+}
+.driver-routes label { flex: 1; color: var(--ink); font-weight: 500; }
+.driver-routes small { display: block; color: #63625c; font-size: 0.85rem; font-weight: 400; font-variant-numeric: tabular-nums; }
+.driver-routes li > span { display: flex; align-items: center; gap: 8px; }
+.driver-routes input { width: 88px; text-align: right; font-variant-numeric: tabular-nums; }
+
+.driver-privacy h3 { margin: 0 0 8px; font-size: 1rem; font-weight: 600; }
+.driver-privacy p { max-width: 70ch; margin: 0; color: #63625c; font-size: 0.9rem; line-height: 1.65; }
+.driver-privacy a { color: var(--ink); text-underline-offset: 3px; text-decoration: underline; }
+.driver-consent { display: flex; gap: 12px; align-items: flex-start; line-height: 1.5; cursor: pointer; }
+.driver-consent input { flex: 0 0 auto; width: 24px; height: 24px; margin: 0; accent-color: var(--gold-dark); }
+.driver-submit-error { margin: 0 0 16px; }
+.driver-submit { width: 100%; font-size: 15px; letter-spacing: 0; text-transform: none; }
+.driver-submit:disabled { opacity: 0.65; cursor: wait; }
+
+.driver-sent { padding-block: 48px 120px; }
+.driver-sent p { max-width: 65ch; margin: 0 0 28px; line-height: 1.6; }
+.driver-sent .button { font-size: 15px; letter-spacing: 0; text-transform: none; }
+
+@media (min-width: 800px) {
+  .driver-hero { padding-block: 88px 64px; }
+  .driver-section { grid-template-columns: 240px minmax(0, 1fr); gap: 48px; padding-block: 44px; }
+  .driver-routes { grid-template-columns: 1fr 1fr; }
+  .driver-submit { width: auto; min-width: 260px; }
+}

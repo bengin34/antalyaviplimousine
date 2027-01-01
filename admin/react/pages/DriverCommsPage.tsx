@@ -61,6 +61,7 @@ export default function DriverCommsPage({ navigate }: { navigate: Navigate }) {
     <Topbar navigate={navigate} title="Şoför İletişimi" back="#timeline" />
 
     <div className="driver-comms-page">
+      <button className="inbox-send driver-app-open" type="button" onClick={() => navigate('#driver-applications')}>Şoför başvuruları</button>
       <DriverLinkPanel />
       <div className="driver-comms-controls">
         <label className="driver-date-label">
