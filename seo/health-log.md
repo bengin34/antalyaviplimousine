@@ -110,3 +110,9 @@ Left:
 - GSC: no data | skipped: no cache; service account lacks property
 - Fixed: nothing
 - Left: 1) GSC access 2) 7 thin impressum/kunye legal pages 3) 335 title/description length notices
+
+## 2027-01-02 (MEN-4733)
+- Crawl: 1192 URLs. FATAL 0 · REVENUE 7 · FLUFF 335 (215 title, 120 description)
+- GSC: no data | skipped: no cache; service account has no antalyaviptourism.com property
+- Fixed: nothing
+- Left: 1) GSC access 2) 7 thin impressum/kunye legal pages 3) 335 title/description length notices
